@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://vantamn.netlify.app/sitemap.xml
