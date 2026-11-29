@@ -1,390 +1,719 @@
-<!doctype html><html lang="mn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VANTA SHOP · Admin</title><style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
-:root{--ink:#17211e;--muted:#7a8580;--line:#e7ece8;--bg:#f5f7f5;--green:#194f3b;--light:#e8f3ec;--shadow:0 14px 40px #233e3210}
-*{box-sizing:border-box}body{font:14px/1.6 'DM Sans',Arial,sans-serif;background:var(--bg);color:var(--ink);margin:0;min-height:100vh;padding:0 30px 65px 302px}h1,h2,h3{font-family:Manrope,Arial,sans-serif;letter-spacing:-.045em}h1{font-size:29px;margin:0 0 4px;font-weight:800}h2{font-size:23px;margin:0 0 22px}button,input,select,textarea{font:inherit}button{cursor:pointer;transition:.2s}button:hover{filter:brightness(.95);transform:translateY(-1px)}input,select,textarea{width:100%;max-width:100%;background:#fff;border:1px solid #dce4dd;border-radius:11px;padding:13px 15px;outline:0;color:var(--ink)}input:focus,select:focus,textarea:focus{border-color:#2b7452;box-shadow:0 0 0 3px #2b74521a}textarea{resize:vertical}input[type=checkbox]{width:18px;height:18px;accent-color:var(--green);vertical-align:middle;margin-right:9px}form{display:grid;gap:15px;max-width:none}form label{display:block;font-weight:600;font-size:12px;color:#55665b}form label input,form label textarea{margin-top:7px;font-weight:400}form button,.row button,.order button{background:var(--green);border:0;border-radius:10px;padding:13px 19px;color:white;font-weight:700}form button[type=button]{background:#eaf0eb;color:var(--green)}#panel{display:none}#login{display:block!important;visibility:visible!important}body.novaAdminReady #login{display:none!important}#msg{min-height:22px;color:#25714d;font-weight:600;font-size:13px;margin:16px 0 25px}body>h1{padding-top:38px}body>.muted{margin-top:0}#panel>nav{position:fixed;top:0;left:0;bottom:0;width:266px;background:#fff;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:8px;padding:122px 15px 25px;margin:0;z-index:5}#panel>nav:before{content:'VANTA / CONTROL';position:absolute;top:45px;left:27px;font-family:Manrope;font-weight:800;font-size:17px;letter-spacing:.04em;color:var(--green)}nav button{border:0;background:transparent;color:#63726b;text-align:left;padding:15px 18px;border-radius:12px;font-weight:700}nav button:nth-child(1):before{content:'▦  ';font-size:18px}nav button:nth-child(2):before{content:'▤  ';font-size:18px}nav button:nth-child(3):before{content:'⚙  ';font-size:18px}nav button:nth-child(4):before{content:'◫  ';font-size:18px}nav button.selected{background:var(--light);color:var(--green)}#logout{position:fixed;bottom:24px;left:24px;width:218px;z-index:7;background:#f5f7f5;border:1px solid #e1e8e2;color:#66786b;border-radius:11px;padding:13px;font-weight:700}#productsTab,#ordersTab,#settingsTab,#dashboardTab{background:#fff;border:1px solid var(--line);border-radius:22px;padding:30px 32px;box-shadow:var(--shadow);max-width:1180px;margin:0 auto}#productsTab{display:grid;grid-template-columns:minmax(300px,1fr) minmax(300px,1fr);column-gap:35px;align-items:start}#productsTab>h2:first-child{grid-column:1}#productForm{grid-column:1;grid-row:2 / span 2}#productsTab>h2:nth-of-type(2){grid-column:2;grid-row:1}#list{grid-column:2;grid-row:2 / span 2;min-width:0}.row{border:1px solid var(--line);border-radius:13px;padding:15px;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;font-size:13px}.row>span:first-child{min-width:0;overflow-wrap:anywhere}.row>span:last-child{display:flex;gap:6px;flex-shrink:0}.row button{padding:8px 11px;font-size:12px}.danger{background:#b44b4b!important}.muted{color:var(--muted)}.order{border:1px solid var(--line);border-radius:15px;padding:20px;margin:12px 0}.order select{max-width:240px}.stat{display:inline-flex;flex-direction:column;min-width:170px;background:#f5faf6;border:1px solid #e3eee5;border-radius:16px;padding:22px;margin:5px 12px 8px 0}.stat b{font-size:34px;font-family:Manrope;color:var(--green)}.stat p{margin:0;color:#718078}#login{max-width:480px;margin:65px auto;background:white;padding:40px;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow)}#login h2{margin-bottom:20px}#login .muted{font-size:12px;margin-top:20px}#settingsForm{max-width:700px}#settingsForm label{font-size:13px}#settingsForm button{margin-top:10px}
-@media(max-width:1100px){body{padding-left:265px;padding-right:20px}#panel>nav{width:235px}#logout{width:190px}#productsTab{grid-template-columns:1fr}#productsTab>h2:first-child,#productForm,#productsTab>h2:nth-of-type(2),#list{grid-column:1;grid-row:auto}#productsTab>h2:nth-of-type(2){margin-top:35px}}
-@media(max-width:720px){body{padding:0 14px 85px}body>h1{padding-top:25px;font-size:25px}#panel>nav{position:sticky;top:0;width:auto;flex-direction:row;overflow-x:auto;padding:10px 0;margin:0 0 18px;background:var(--bg);border:0;gap:4px}#panel>nav:before{display:none}nav button{padding:11px 12px;white-space:nowrap;font-size:12px}#logout{position:static;width:auto;display:block;margin:14px 0 8px auto;padding:9px 16px}#productsTab,#ordersTab,#settingsTab,#dashboardTab{padding:22px 17px;border-radius:17px}.row{flex-wrap:wrap}.row>span:last-child{margin-left:auto}#login{margin:40px auto;padding:25px}}
-.sizeGroup{border:1px solid #e1e8e2;background:#f8faf8;border-radius:13px;padding:16px}.sizeGroup>strong{display:block;font-size:13px}.sizeGroup>.muted{font-size:12px;margin:4px 0 13px}.sizeChoices{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:14px}.sizeChoices label{display:flex;align-items:center;justify-content:center;gap:7px;min-width:62px;border:1px solid #dce4dd;border-radius:10px;background:#fff;padding:11px 12px;font-size:13px;font-weight:800;cursor:pointer}.sizeChoices input[type=checkbox]{width:16px;height:16px;margin:0;accent-color:#194f3b}.sizeGroup>label{font-size:12px}/* Each admin menu opens its own page; hide inactive panels reliably */#panel [hidden]{display:none!important}#panel>nav button{display:block;width:100%}#panel>nav button.selected{box-shadow:inset 3px 0 0 var(--green)}@media(max-width:720px){#panel>nav button{width:auto;flex:0 0 auto}#panel>nav button.selected{box-shadow:inset 0 -3px 0 var(--green)}}#productsTab:not([hidden]){display:grid} .novaInbox{margin:18px 0 24px;padding:18px;background:#f2f7f3;border:1px solid #dce8de;border-radius:17px}.novaInbox h2{font-size:19px;margin:0 0 12px}.novaInboxBadge{color:#27663e}.novaInboxCard{padding:15px;background:white;border:1px solid #dbe7de;border-radius:12px;margin:10px 0;display:grid;gap:8px}.novaInboxCard small{color:#6c7b70}.novaInboxCard p{white-space:pre-wrap}.novaInboxCard textarea{min-height:65px;width:100%;padding:10px;border:1px solid #d5e2d8;border-radius:9px}.novaInboxCard button,#novaInboxRefresh{padding:10px 13px;border:0;border-radius:9px;background:#1b5139;color:#fff;font-weight:800;cursor:pointer} .novaInboxCard .novaInboxDelete{background:#a82e37;color:white;margin-top:2px}.novaInboxCard .novaInboxDelete:hover{background:#84232b}.novaInboxCard button:disabled{opacity:.5;cursor:wait}</style><style>.promoAdmin{padding:22px;background:#fff;border:1px solid #e2e9e4;border-radius:15px;margin:16px 0 24px;box-shadow:0 8px 24px rgba(20,50,35,.04)}.promoAdminTitle span{font-size:10px;font-weight:800;letter-spacing:.15em;color:#779184}.promoAdminTitle h3{font-size:21px;margin:7px 0}.promoAdminTitle p{color:#7a8580;font-size:13px}.promoAdmin #promoAdminForm{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.promoAdmin input{padding:12px;border:1px solid #dce4de;border-radius:8px;min-width:140px;flex:1}.promoAdmin button{padding:12px 16px;background:#194f3b;color:#fff;border:0;border-radius:8px;font-weight:800;cursor:pointer}.promoAdminRow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #e9eeea;flex-wrap:wrap}.promoAdminRow strong{letter-spacing:.07em}.promoAdminRow span{color:#69796e;font-size:12px}.promoAdminRow button{padding:8px 12px;background:#eef4ef;color:#194f3b}.promoAdmin #adminPromoMsg{font-size:12px;color:#194f3b}@media(max-width:650px){.promoAdmin{padding:15px}.promoAdmin #promoAdminForm{display:grid}.promoAdmin input{min-width:0;width:100%}}</style><style id="novaAdminProStyle">.novaProHead{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:22px}.novaProHead h2{margin:3px 0}.novaProHead span{font-size:11px;letter-spacing:.14em;color:#5e8970;font-weight:800}.novaProHead button{border:1px solid #c9dacf;background:white;color:#194f3b;padding:10px 15px;border-radius:9px;font-weight:700}.novaProColumns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px;margin:24px 0}.novaProCard{background:#fff;border:1px solid #e1e9e3;border-radius:15px;padding:20px;min-width:0;box-shadow:0 8px 22px #142d2008}.novaProCard h3{font-size:17px;margin:0 0 17px}.novaProLine{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid #edf0ed;font-size:13px}.novaProLine b{white-space:nowrap;color:#24583e}.novaProLine span{overflow-wrap:anywhere}.novaProCard #salesReport p{margin:9px 0;border-bottom:1px solid #edf0ed;padding-bottom:8px}.novaProCard #novaRevenueChart{display:flex;align-items:end;gap:9px;height:170px;justify-content:space-between}.novaChartCol{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:end;height:100%;gap:5px}.novaChartCol small{font-size:10px;color:#75867c;white-space:nowrap}.novaChartBar{width:min(100%,38px);min-height:4px;background:linear-gradient(180deg,#4a9d70,#194f3b);border-radius:5px 5px 2px 2px}@media(max-width:850px){.novaProColumns{grid-template-columns:1fr}.novaProCard{padding:15px}}</style><style>.novaFaqCard{background:white;border:1px solid #e0e8e2;border-radius:13px;padding:17px;margin:12px 0}.novaFaqCard strong,.novaFaqCard small{display:block}.novaFaqCard p{margin:8px 0;white-space:pre-wrap}.novaFaqCard small{color:#7a8580;margin-bottom:12px}.novaFaqCard button{width:auto;margin-right:8px;padding:8px 14px}.novaFaqCard button:last-child{background:#fff;color:#9a2f32;border:1px solid #e7caca}</style><style id="novaAdminCouponPremium">.promoAdmin{overflow:hidden;padding:0!important;border-radius:20px!important;border:1px solid #dce8df!important;box-shadow:0 12px 30px #183c2b12!important}.promoAdminTitle{background:linear-gradient(125deg,#153c2d,#245a42);color:#fff;padding:23px 24px 25px}.promoAdminKicker{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed #ffffff4a;padding-bottom:13px;margin-bottom:16px;font-size:10px;font-weight:800;letter-spacing:.13em;color:#d8e6ce}.promoAdminTitle>span{display:none}.promoAdminTitle h3{font-size:26px!important;color:#fff!important;margin:0 0 7px!important;letter-spacing:-.04em}.promoAdminTitle h3 span{color:#e3c88b}.promoAdminTitle p{color:#d0e3d5!important;margin:0!important}.promoAdmin #promoAdminForm{margin:0!important;padding:20px 24px!important;background:#f9fcf9!important;display:grid!important;grid-template-columns:minmax(0,1.3fr) minmax(90px,.65fr) auto!important;gap:10px!important}.promoAdmin #promoAdminForm input{border:1px solid #d1dfd4!important;border-radius:11px!important;background:#fff!important;font-weight:700!important;min-width:0!important}.promoAdmin #promoAdminForm button{background:#194f3b!important;color:#fff!important;border-radius:11px!important;padding:11px 16px!important;white-space:nowrap!important}.promoAdmin #adminPromoMsg{padding:0 24px;margin:5px 0!important;font-weight:700;color:#226746}.promoAdmin #promoAdminList{padding:12px 24px 22px}.promoAdmin .promoAdminRow{border:1px solid #e2eae3;border-radius:12px;padding:12px 14px!important;margin:8px 0;background:#fff;display:flex;align-items:center;gap:12px;flex-wrap:wrap}.promoAdmin .promoAdminRow strong{font-size:15px;color:#184632;letter-spacing:.05em}.promoAdmin .promoAdminRow span{color:#647a69;font-size:12px}.promoAdmin .promoAdminRow button{margin-left:auto;background:#eaf3ec!important;color:#194f3b!important;border:1px solid #d6e7da!important;border-radius:9px!important;padding:8px 12px!important;font-size:12px!important}@media(max-width:680px){.promoAdmin #promoAdminForm{grid-template-columns:1fr!important}.promoAdminTitle{padding:19px}.promoAdmin #promoAdminList{padding:12px 15px 18px}.promoAdmin .promoAdminRow button{margin-left:0}}</style><style>.novaPaymentControl{display:flex!important;flex-direction:column;gap:8px;margin:12px 0;padding:17px 18px!important;background:linear-gradient(135deg,#0d3026,#19533e)!important;border:1px solid #b49a55!important;border-radius:15px!important;box-shadow:0 8px 24px rgba(10,46,31,.14);color:#f8f6e8!important}.novaPaymentTitle{font-size:12px;font-weight:900;letter-spacing:.14em;color:#e8ca79}.novaPaymentControl small{font-size:12px;color:#d1e4d7}.novaPaymentSelect{display:block!important;width:100%!important;min-height:47px;padding:11px 14px!important;background:#fffdf6!important;color:#123d2d!important;border:2px solid #c6ab64!important;border-radius:10px!important;font-size:16px!important;font-weight:800!important;cursor:pointer;outline-offset:3px}.novaPaymentSelect:focus{outline:2px solid #e5c46e}</style><style id="novaVipAdminStyle">.novaVipAdminBox{background:#fff;border:1px solid #dfe8e1;border-radius:16px;padding:20px;margin:18px 0}.novaVipAdminBox form{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}.novaVipAdminBox form button{align-self:end}.novaVipAdminRow{padding:12px 4px;border-bottom:1px solid #e7ece8;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.novaVipAdminRow small{color:#667}.novaVipAdminBox h3 button{font-size:12px;background:#194f3b;color:#fff;border:0;border-radius:7px;padding:8px}</style><style id="novaSettingsProStyles">.novaSettingsHead{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:18px}.novaSettingsHead span{font-size:10px;letter-spacing:.2em;color:#527761;font-weight:800}.novaSettingsHead a{padding:11px 17px;background:#194f3b;color:white;border-radius:10px;font-weight:800}.novaSettingsPreview{background:#152b22;color:#fff;padding:24px;border-radius:18px;margin-bottom:18px;display:grid;gap:6px}.novaSettingsPreview small{color:#a8c9b5;letter-spacing:.15em}.novaSettingsPreview strong{font-size:23px;letter-spacing:.14em}.novaSettingsPreview h3{font-size:27px;margin:10px 0 0;color:white}.novaSettingsPreview p{margin:0;color:#d4dfd8}.novaSettingsPreview span{color:#d7e7d8}.novaPreviewImage{height:125px;border-radius:11px;background:#ffffff12 center/cover;margin-top:8px}.novaSettingsForm{max-width:none!important;display:grid;gap:18px}.novaSettingsGroup{background:#fff;border:1px solid #e0e9e2;border-radius:16px;padding:23px;display:grid;gap:13px}.novaSettingsGroup h3{margin:0;font-size:19px}.novaSettingsGroup p,.novaSettingsGroup small{margin:0;color:#77857b;font-size:12px}.novaSettingsGroup label{font-size:13px}.novaSettingsActions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:#fff;border:1px solid #e0e9e2;padding:17px;border-radius:15px}.novaSettingsActions button{border:0;background:#194f3b;color:white;border-radius:10px;padding:13px 18px;font-weight:800}.novaSettingsActions #novaSettingsReset{background:#eaf0eb;color:#194f3b}.novaSettingsLinks{display:flex;flex-wrap:wrap}.novaSettingsLinks h3,.novaSettingsLinks p{width:100%}.novaSettingsLinks button{background:#eaf0eb;color:#194f3b;border:0;border-radius:9px;padding:11px 14px;font-weight:800}@media(max-width:700px){.novaSettingsGroup{padding:16px}.novaSettingsPreview{padding:17px}.novaSettingsActions button{width:100%}}</style><style id="vantaProductAdminUX">#productsTab .vantaProductGuide{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0 22px}#productsTab .vantaProductGuide>div{border:1px solid #ddd;border-radius:12px;padding:14px;background:#fafafa;font-size:14px}#productsTab .vantaProductGuide small{display:block;color:#666;margin-top:6px;line-height:1.5}#productsTab #productForm{max-width:850px}#productsTab #productForm>input,#productsTab #productForm>label,#productsTab #productForm>.sizeGroup{margin-bottom:14px}#productsTab #productForm input:not([type=checkbox]):not([type=file]),#productsTab #productForm select,#productsTab #productForm textarea{min-height:43px}#productsTab #inventoryGroup{border:2px solid #333;border-radius:14px;padding:16px;background:#fafafa}#productsTab #productForm button[type=submit]{font-weight:800;min-height:48px}</style><style id="vantaFaqAdminStyle">#chatTab{max-width:1050px}#chatTab .vantaFaqPresets{background:#f7f7f7;border:1px solid #ddd;padding:20px;border-radius:16px;margin:18px 0}#vantaFaqPresetButtons{display:flex;gap:9px;flex-wrap:wrap}#vantaFaqPresetButtons button{border:1px solid #bbb;border-radius:10px;padding:10px 13px;background:#fff;color:#222;cursor:pointer}#chatTab #novaFaqForm{background:#fff;border:1px solid #ddd;border-radius:16px;padding:20px;margin-bottom:22px}#chatTab #novaFaqForm label{display:block;margin-bottom:12px}#chatTab #novaFaqForm input:not([type=checkbox]),#chatTab #novaFaqForm textarea{width:100%;box-sizing:border-box;min-height:44px}#novaFaqList .novaFaqCard{border:1px solid #ddd;border-radius:12px;padding:16px;margin:10px 0}#novaFaqList .novaFaqCard button{margin:6px 8px 0 0;padding:9px 14px}</style><style id="vanta-admin-luxury-control">
-/* Visual refinement only: existing authenticated CRUD workflows remain unchanged */
-:root{--ink:#28241f;--muted:#827a70;--line:#e8e1d7;--bg:#f7f4ef;--green:#2b2926;--light:#f0e9df;--shadow:0 14px 42px #33291d0a}
-body{background:var(--bg)!important;color:var(--ink)!important}
-h1,h2,h3{color:#27221d}
-body>h1{letter-spacing:-.065em}
-body>.muted{color:#877d71}
-#panel>nav{background:#211f1d!important;border-right:1px solid #41382e!important;box-shadow:12px 0 40px #1d19160a}
-#panel>nav:before{content:'VANTA / STUDIO'!important;color:#f4eee5!important;letter-spacing:.09em!important}
-#panel>nav button{color:#bdb4a7!important;border:1px solid transparent!important;transition:background .2s,color .2s}
-#panel>nav button:hover{background:#39332d!important;color:#fff9f0!important}
-#panel>nav button.selected{background:#b8a58c!important;color:#1f1c19!important;border-color:#c6b49c!important;box-shadow:inset 3px 0 0 #f4e9d9!important}
-#logout{background:#342f29!important;border-color:#5a4e42!important;color:#f5eee5!important}
-#productsTab,#ordersTab,#settingsTab,#dashboardTab,#chatTab,#vipTab{background:#fffdfa!important;border:1px solid #e8e0d5!important;box-shadow:0 16px 46px #32291d0b!important;border-radius:20px!important}
-#login{background:#fffdfa!important;border-color:#e4dbce!important;box-shadow:0 25px 70px #33281c14!important}
-#login h2{color:#25211d}
-input,select,textarea{background:#fffefa!important;border-color:#dfd5c7!important;color:#28241f!important}
-input:focus,select:focus,textarea:focus{border-color:#b8a58c!important;box-shadow:0 0 0 3px #b8a58c29!important}
-input[type=checkbox]{accent-color:#857158!important}
-form label{color:#645b50!important}
-form button,.row button,.order button{background:#28241f;color:#fffaf3}
-form button[type=button]{background:#f0eae1;color:#4c4033}
-button:focus-visible,a:focus-visible{outline:2px solid #a68c69;outline-offset:3px}
-.row,.order{background:#fffefa;border-color:#e8e0d6!important}
-.stat{background:#f6f0e8!important;border-color:#e7dacc!important}
-.stat b{color:#342b22!important}
-.stat p{color:#7b7165!important}
-.sizeGroup,.novaInbox{background:#f7f2ea!important;border-color:#e7dccc!important}
-.sizeChoices label{background:#fffefa;border-color:#e4d9cc}
-.sizeChoices input[type=checkbox]{accent-color:#857158}
-.novaSettingsGroup{border-color:#e8dfd4!important}
-.novaSettingsPreview{border-color:#dfd4c6!important}
-.novaSettingsHead a{background:#29241f!important;color:#fff9f0!important;border-radius:10px!important}
-#msg{color:#6d5a40}
-@media(max-width:720px){#panel>nav{background:#211f1d!important;padding:9px!important;border-radius:13px!important;margin-top:12px!important}#panel>nav button{padding:11px 12px!important}#panel>nav button.selected{box-shadow:inset 0 -3px 0 #f4e9d9!important}#productsTab,#ordersTab,#settingsTab,#dashboardTab,#chatTab,#vipTab{border-radius:16px!important}}
-</style><style id="vanta-site-editor-styles">
-#vantaSiteDesignEditor{border:1px solid #e6dccd;border-radius:17px;padding:22px;background:#fbf8f3}
-.vantaDesignEditorGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
-.vantaDesignEditorGrid label:nth-child(n+4){grid-column:1/-1}
-.vantaDesignEditorGrid input[type=color]{height:49px;padding:5px;cursor:pointer}
-.vantaDesignChecks{display:flex;flex-wrap:wrap;gap:10px 20px;margin:20px 0}
-.vantaDesignChecks label{display:flex;align-items:center;gap:6px;font-size:13px}
-.vantaDesignChecks input{width:17px!important;height:17px!important;margin:0!important}
-.vantaDesignPreview{background:#f0ede7;color:#211f1c;border:1px solid #e1d9cd;border-radius:13px;padding:24px;margin:15px 0;transition:background .2s}
-.vantaDesignPreview>span{font-size:10px;letter-spacing:.2em;font-weight:800;opacity:.7}
-.vantaDesignPreview h3{font-family:Manrope,Arial,sans-serif;font-size:clamp(26px,4vw,44px);line-height:1.05;letter-spacing:-.07em;max-width:500px;margin:14px 0;color:inherit}
-.vantaDesignPreview p{max-width:440px;font-size:13px;opacity:.75}
-.vantaDesignPreview button{width:auto;background:#211f1c;border:0;border-radius:100px;padding:12px 19px;color:#fff;font-weight:700;margin-top:8px;opacity:1;cursor:default}
-@media(max-width:720px){#vantaSiteDesignEditor{padding:15px}.vantaDesignEditorGrid{grid-template-columns:1fr}.vantaDesignEditorGrid label:nth-child(n+4){grid-column:auto}}
-</style><style id="vanta-category-admin-style">.vantaCategoryRows{display:grid;gap:8px;margin:15px 0}.vantaCategoryRow{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:7px;align-items:center;background:#fffdfa;border:1px solid #e7ddd0;padding:8px;border-radius:11px}.vantaCategoryRow input{margin:0;min-width:0}.vantaCategoryRow button,.vantaCategoryAdd button{border:1px solid #ddd0bf;border-radius:9px;background:#eee6da;color:#332b22;padding:10px 12px;font-weight:700}.vantaCategoryRow button:disabled{opacity:.35;cursor:not-allowed}.vantaCategoryRow .vantaCategoryRemove{background:#fff3ef;color:#9b4a38;border-color:#efd7cf}.vantaCategoryAdd{display:flex;gap:9px;margin:14px 0 10px}.vantaCategoryAdd input{min-width:0;flex:1}.vantaCategoryAdd button{background:#29241f;color:#fffaf1;white-space:nowrap}#vantaCategoryStatus{color:#746b60}@media(max-width:550px){.vantaCategoryRow{grid-template-columns:minmax(0,1fr) repeat(3,35px)}.vantaCategoryRow button{padding:8px 4px}.vantaCategoryAdd{flex-direction:column}.vantaCategoryAdd button{width:100%}}</style><style id="vanta-admin-video-style">.vantaVideoAdmin{border:1px solid #e6dfd5;background:#fbf8f3;border-radius:13px;padding:16px;margin:14px 0}.vantaVideoAdmin h3{margin:0 0 8px}.vantaVideoAdmin p{font-size:12px;color:#786f63}.vantaVideoAdmin video{width:100%;max-height:300px;background:#111;border-radius:10px;margin:10px 0}.vantaVideoAdmin button{background:#f0e8df;color:#584638;border:1px solid #e2d6c7;border-radius:9px;padding:9px 14px}</style><style id="vanta-design-advanced-admin">.vantaDesignAdvanced{margin:20px 0;padding:18px;border:1px solid #e8dfd3;border-radius:14px;background:#fdfbf8}.vantaDesignAdvanced h4{font-size:17px;margin:0 0 8px}.vantaDesignAdvanced p{font-size:12px;color:#786e61}.vantaDesignMiniPreview{margin:16px auto 0;max-width:350px;border:1px solid #e8e8e8;border-radius:15px;overflow:hidden}.vantaMiniHead{padding:13px;display:flex;justify-content:space-between;align-items:center;font-size:14px}.vantaMiniCards{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:12px}.vantaMiniCards>div{padding:7px;display:grid;gap:6px}.vantaMiniPhoto{height:100px;border-radius:8px}.vantaMiniCards strong{font-size:11px}.vantaMiniCards small{font-size:11px}.vantaMiniBottom{padding:13px 5px;text-align:center;font-size:10px;border-top:1px solid #ddd}</style><style id="vanta-builder-admin-css">.vantaBuilderGroup{margin:20px 0;padding:18px;background:#faf7f2;border:1px solid #e8dfd4;border-radius:14px}.vantaBuilderGroup h4{margin:8px 0 12px;font-size:16px}.vantaBuilderGroup p,.vantaBuilderGroup small{font-size:12px;color:#7d7265}.vantaBuilderList{display:grid;gap:8px;margin:14px 0 23px}.vantaBuilderRow{display:flex;align-items:center;gap:10px;padding:12px;background:#fff;border:1px solid #e5ddd1;border-radius:10px;cursor:grab}.vantaBuilderRow strong{flex:1;font-size:13px}.vantaBuilderRow span{font-size:23px;color:#978571}.vantaBuilderRow button{border:1px solid #ded2c1;background:#f3eee7;color:#312a22;border-radius:8px;padding:8px 11px}.vantaBuilderRow button:disabled{opacity:.35}.vantaBuilderCheck{display:flex;align-items:center;gap:8px}.vantaBuilderCheck input{width:18px!important;height:18px!important}</style><style id="vanta-admin-organized-2026">
-.vantaAdminSubnav{display:flex;flex-wrap:wrap;gap:9px;margin:18px 0 22px;padding:12px;border:1px solid #e5dfd5;background:#faf8f5;border-radius:15px}.vantaAdminSubnav button{margin:0!important;border:1px solid #e1d8cb!important;background:#fff!important;color:#433c35!important;border-radius:10px!important;padding:12px 15px!important;font-size:12px!important;font-weight:700!important;cursor:pointer}.vantaAdminSubnav button.active{background:#292520!important;color:#fff!important;border-color:#292520!important}.vantaAdminPanel[hidden]{display:none!important}#settingsForm>.novaSettingsGroup[hidden],#settingsTab>.novaSettingsPreview[hidden],#ordersTab>.promoAdmin[hidden],#ordersTab>.novaInbox[hidden],#ordersTab>#ordersList[hidden],#productsTab>.vantaProductGuide[hidden],#productsTab>#productForm[hidden],#productsTab>#list[hidden]{display:none!important}#settingsTab .novaSettingsActions{position:sticky;bottom:12px;z-index:10;background:#faf8f5;padding:12px;border:1px solid #e4dcd1;border-radius:12px;box-shadow:0 5px 24px #0001}#settingsTab .novaSettingsLinks{margin-top:20px}@media(max-width:720px){.vantaAdminSubnav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:9px}.vantaAdminSubnav button{font-size:11px!important;padding:12px 7px!important}#settingsTab .novaSettingsActions{bottom:5px}}
-</style><style id="vanta-admin2-mobile">@media(max-width:720px){body{padding:18px 12px 92px!important}body>h1{padding-top:10px!important;font-size:25px}#panel>nav{position:fixed!important;left:0!important;right:0!important;top:auto!important;bottom:0!important;width:auto!important;height:72px!important;padding:7px!important;border-right:0!important;border-top:1px solid var(--line)!important;display:flex!important;flex-direction:row!important;overflow-x:auto!important;background:#fffffff2!important;backdrop-filter:blur(16px)}#panel>nav:before{display:none!important}#panel>nav button{flex:0 0 auto!important;min-width:92px!important;padding:9px 10px!important;text-align:center!important;font-size:11px!important}#panel>nav button:before{display:block!important;margin-bottom:2px}#productsTab,#ordersTab,#settingsTab,#dashboardTab,#chatTab,#vipTab{border-radius:14px!important;padding:14px!important}.vantaDesignEditorGrid{grid-template-columns:1fr!important}.novaProColumns{grid-template-columns:1fr!important}form button,.row button,.order button,.novaSettingsGroup button{min-height:44px}.order{overflow-wrap:anywhere}.novaSettingsGroup{padding:15px!important}input,select,textarea{font-size:16px!important}.vantaMarketingBox{padding:13px;border:1px solid var(--line);border-radius:12px;margin:12px 0}}</style><style id="vanta-control-2">
+<!doctype html><html lang="mn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VANTA SHOP · Admin</title><style id="vanta-admin-canonical">
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
+
 :root{
- --v2-ink:#171817;--v2-muted:#777a76;--v2-line:#e7e7e1;--v2-bg:#f3f3ef;--v2-card:#fff;
- --v2-dark:#121312;--v2-dark2:#1a1b1a;--v2-accent:#d7c7aa;--v2-green:#315c46;
- --v2-shadow:0 18px 50px rgba(20,23,20,.055);--v2-radius:20px;
+  --bg:#f4f4f1;
+  --surface:#ffffff;
+  --surface-2:#f8f8f5;
+  --surface-3:#efefea;
+  --ink:#171817;
+  --muted:#6e726d;
+  --line:#dfdfd8;
+  --dark:#161716;
+  --dark-2:#202220;
+  --accent:#cab998;
+  --good:#2f6a4a;
+  --warn:#7d6843;
+  --bad:#9a454d;
+  --shadow:0 16px 42px rgba(20,22,20,.06);
+  --r:18px;
 }
-html{background:var(--v2-bg)}
-body{background:var(--v2-bg)!important;color:var(--v2-ink)!important;padding:34px 36px 70px 294px!important;line-height:1.55!important}
+
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{
+  margin:0;
+  min-height:100vh;
+  padding:28px 30px 70px 286px;
+  background:var(--bg);
+  color:var(--ink);
+  font:14px/1.55 'DM Sans',Arial,sans-serif;
+}
+h1,h2,h3,h4,h5{
+  color:var(--ink);
+  font-family:Manrope,Arial,sans-serif;
+  letter-spacing:-.035em;
+}
+h1{font-size:30px}
+h2{font-size:24px}
+h3{font-size:17px}
+a{color:#343833}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+.muted,small{color:var(--muted)!important}
 body>h1,body>.muted{display:none!important}
-#msg{position:fixed;right:28px;bottom:24px;z-index:999;max-width:min(520px,calc(100vw - 40px));min-height:0!important;margin:0!important;padding:0!important;border-radius:14px;font-size:12px!important;font-weight:700!important;pointer-events:none;color:#fff!important}
-#msg:not(:empty){padding:12px 16px!important;background:#1c2c23;box-shadow:0 12px 30px #0002}
 
-#panel{max-width:1360px;margin:0 auto}
-.vantaAdminShellHead{display:flex;align-items:center;justify-content:space-between;gap:20px;margin:0 auto 18px;max-width:1240px}
-.vantaAdminEyebrow{display:block;font:700 10px/1.3 'DM Sans',sans-serif;letter-spacing:.18em;color:#8d8e87;margin-bottom:6px}
-.vantaAdminShellHead h2{margin:0!important;font:800 clamp(25px,3vw,36px)/1.05 Manrope,sans-serif;letter-spacing:-.05em}
-.vantaAdminShellHead p{margin:6px 0 0;color:#898b86;font-size:12px}
-.vantaAdminShellActions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
-.vantaAdminShellActions a,.vantaAdminLive{height:38px;display:inline-flex;align-items:center;gap:8px;padding:0 13px;border-radius:999px;border:1px solid var(--v2-line);background:#fff;color:#383a37;text-decoration:none;font-weight:700;font-size:11px}
-.vantaAdminLive i{width:7px;height:7px;border-radius:50%;background:#4b996b;box-shadow:0 0 0 4px #4b996b18}
-
-#panel>nav{width:252px!important;background:linear-gradient(180deg,#111211 0%,#171817 100%)!important;border-right:0!important;padding:118px 14px 92px!important;box-shadow:16px 0 42px #1111!important}
-#panel>nav:before{content:'VANTA';top:38px!important;left:28px!important;color:#f0ede5!important;font-size:22px!important;letter-spacing:.18em!important}
-#panel>nav:after{content:'ADMIN CONSOLE';position:absolute;top:70px;left:30px;color:#6f746e;font:700 9px/1 Arial,sans-serif;letter-spacing:.16em}
-#panel>nav button{position:relative;width:100%!important;border:1px solid transparent!important;color:#929791!important;background:transparent!important;padding:12px 14px!important;border-radius:12px!important;font-size:12px!important;font-weight:700!important;letter-spacing:.01em!important;box-shadow:none!important}
-#panel>nav button:hover{background:#ffffff08!important;color:#e7e7e2!important;transform:none!important;filter:none!important}
-#panel>nav button.selected{background:#f5f1e810!important;color:#f3efe6!important;border-color:#ffffff0b!important;box-shadow:none!important}
-#panel>nav button.selected:after{content:'';position:absolute;left:0;top:10px;bottom:10px;width:2px;border-radius:2px;background:var(--v2-accent)}
-#panel>nav button:nth-child(1):before{content:'◫  '!important}#panel>nav button:nth-child(2):before{content:'≡  '!important}
-#panel>nav button:nth-child(3):before{content:'◇  '!important}#panel>nav button:nth-child(4):before{content:'⌁  '!important}
-#panel>nav button:nth-child(5):before{content:'◌  '!important}#panel>nav button:nth-child(6):before{content:'♢  '!important}
-#logout{left:16px!important;bottom:20px!important;width:220px!important;background:#ffffff08!important;border:1px solid #ffffff10!important;color:#a7aca5!important;border-radius:12px!important}
-#logout:hover{color:#fff!important;background:#ffffff0f!important;transform:none!important}
-
-#productsTab,#ordersTab,#settingsTab,#dashboardTab,#chatTab,#vipTab{
- max-width:1240px!important;margin:0 auto!important;background:transparent!important;border:0!important;border-radius:0!important;padding:0!important;box-shadow:none!important
-}
-#productsTab:not([hidden]){display:block!important}
-
-.vantaAdminSubnav{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 14px;padding:5px;background:#eaeae5;border:1px solid #e2e2dc;border-radius:14px;width:max-content;max-width:100%;overflow:auto}
-.vantaAdminSubnav button{border:0;background:transparent;color:#777b76;border-radius:10px;padding:9px 13px;font-size:11px;font-weight:800;white-space:nowrap}
-.vantaAdminSubnav button:hover{transform:none;filter:none;color:#333}
-.vantaAdminSubnav button.active{background:#fff;color:#1b1d1b;box-shadow:0 3px 10px #0000000d}
-
-#productForm,#settingsForm,#novaFaqForm,.novaVipAdminBox,.promoAdmin,.novaInbox,.novaSettingsGroup,.novaProCard,#ordersList>.order,#list>.row,.vantaFaqPresets{
- background:#fff!important;border:1px solid var(--v2-line)!important;border-radius:var(--v2-radius)!important;box-shadow:var(--v2-shadow)!important
-}
-#productForm,#settingsForm,#novaFaqForm{padding:24px!important}
-#settingsForm{max-width:none!important}
-.novaSettingsGroup,.novaProCard,.novaVipAdminBox,.promoAdmin,.novaInbox,.vantaFaqPresets{padding:22px!important}
-.novaSettingsGroup{margin:0 0 14px!important}
-.novaSettingsGroup>h3,.novaVipAdminBox>h3,.novaProCard>h3,.vantaFaqPresets>h3{font-size:16px!important;margin:0 0 4px!important;letter-spacing:-.025em!important}
-.novaSettingsGroup>p,.novaVipAdminBox>p,.novaProCard>p{margin-top:4px!important}
-
-input,select,textarea{
- border:1px solid #dedfd9!important;background:#fbfbf8!important;border-radius:11px!important;padding:12px 13px!important;color:#1d1f1d!important;box-shadow:none!important
-}
-input:hover,select:hover,textarea:hover{border-color:#c9cbc4!important}
-input:focus,select:focus,textarea:focus{border-color:#9b9c94!important;background:#fff!important;box-shadow:0 0 0 3px #181b1810!important}
-input[type=file]{padding:10px!important;background:#f5f5f0!important}
-input[type=checkbox]{accent-color:#202320!important}
-
-form{gap:12px!important}
-form label{color:#676b65!important;font-size:11px!important;font-weight:800!important;letter-spacing:.01em}
-form button,.row button,.order button,.novaSettingsGroup button,.promoAdmin button,#novaInboxRefresh,.novaVipAdminBox button{
- border:1px solid #202220!important;background:#202220!important;color:#fff!important;border-radius:11px!important;min-height:40px;padding:10px 14px!important;font-size:11px!important;font-weight:800!important;box-shadow:none!important
-}
-form button:hover,.row button:hover,.order button:hover,.novaSettingsGroup button:hover,.promoAdmin button:hover,#novaInboxRefresh:hover,.novaVipAdminBox button:hover{transform:none!important;filter:none!important;background:#303330!important}
-form button[type=button],#reset,#videoRemove,#vantaDefaultDesign,#vantaRestoreDesign{background:#f0f0eb!important;color:#343733!important;border-color:#e2e2dc!important}
-.danger,.novaInboxDelete{background:#fff2f2!important;color:#9d3f46!important;border-color:#f0d6d8!important}
-
-.vantaProductGuide{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:9px!important;margin:0 0 14px!important}
-.vantaProductGuide>div{background:#fff!important;border:1px solid var(--v2-line)!important;border-radius:14px!important;padding:14px!important;box-shadow:0 8px 26px #16181608}
-.vantaProductGuide b{display:block!important;font-size:12px!important;margin:3px 0}
-.vantaProductGuide small{color:#8d908b!important;font-size:10px!important}
-.sizeGroup,.vantaVideoAdmin,.vantaWinterSettings,.vantaMarketingBox,.vantaCopyEditor,.vantaDesignAdvanced{
- background:#f8f8f4!important;border:1px solid #e6e6df!important;border-radius:15px!important;padding:16px!important
-}
-.sizeChoices{gap:7px!important}
-.sizeChoices label{background:#fff!important;border-color:#dedfd9!important;border-radius:9px!important;min-width:54px!important;padding:9px 10px!important}
-#imagePreview,#videoPreview{border-radius:14px!important;border:1px solid var(--v2-line)!important;background:#f2f2ee!important}
-
-#list{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
-#list>.row{margin:0!important;padding:16px!important;align-items:flex-start!important;min-height:90px}
-#list>.row>span:last-child{display:flex!important;gap:6px!important}
-#ordersList{display:grid;gap:10px}
-#ordersList>.order{margin:0!important;padding:18px!important}
-.order select{max-width:260px!important;background:#fff!important}
-
-#stats{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:10px!important;margin-bottom:14px!important}
-.stat{display:block!important;min-width:0!important;margin:0!important;background:#fff!important;border:1px solid var(--v2-line)!important;border-radius:16px!important;padding:17px!important;box-shadow:var(--v2-shadow)!important}
-.stat b{font-size:25px!important;color:#1d201d!important;letter-spacing:-.04em!important}
-.stat p{font-size:10px!important;text-transform:uppercase;letter-spacing:.08em;color:#92958f!important;margin-top:5px!important}
-.novaProColumns{gap:12px!important}
-.novaProLine{border-bottom:1px solid #ecece7!important;padding:10px 0!important}
-.novaRevenueBar{border-radius:999px!important;background:#252825!important}
-
-.novaSettingsHead,.novaProHead{background:#161716!important;border-radius:18px!important;padding:20px 22px!important;color:#f4f1e9!important;margin-bottom:14px!important}
-.novaSettingsHead h2,.novaProHead h2{color:#fff!important;margin:2px 0!important}
-.novaSettingsHead .muted,.novaProHead .muted{color:#929791!important}
-.novaSettingsHead>a,.novaProHead>button{background:#ffffff0d!important;color:#e9e5dc!important;border:1px solid #ffffff12!important;border-radius:10px!important}
-.novaSettingsPreview{border-radius:18px!important;border:1px solid #dddcd4!important;background:#ecebe4!important;box-shadow:none!important;margin-bottom:14px!important}
-
-.vantaDesignChecks{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important;margin:12px 0!important}
-.vantaDesignChecks label{display:flex!important;align-items:center!important;gap:7px!important;margin:0!important;padding:11px 12px!important;border:1px solid #e5e5de!important;border-radius:11px!important;background:#fff!important}
-.vantaDesignChecks input{margin:0!important}
-.vantaDesignEditorGrid{gap:10px!important}
-.vantaCategoryRow{background:#fff!important;border:1px solid #e4e4de!important;border-radius:12px!important;padding:7px!important}
-
-#chatTab>h2,#vipTab>h2,#productsTab>h2,#ordersTab>h2{margin:0 0 8px!important}
-#novaFaqList,.novaInboxCard,#novaVipMemberList,#novaVipLedgerList{display:grid;gap:8px!important}
-.novaInboxCard{margin:0!important;border-color:#e5e5df!important;box-shadow:none!important}
-
+/* Login */
 #login{
- width:min(460px,calc(100vw - 28px))!important;max-width:none!important;margin:9vh auto!important;padding:32px!important;border:1px solid #292b29!important;border-radius:22px!important;background:linear-gradient(155deg,#171817,#101110)!important;color:#f3efe8!important;box-shadow:0 35px 90px #00000024!important
+  width:min(460px,calc(100vw - 28px));
+  margin:8vh auto;
+  padding:30px;
+  background:var(--surface);
+  color:var(--ink);
+  border:1px solid var(--line);
+  border-radius:22px;
+  box-shadow:0 26px 70px rgba(0,0,0,.10);
 }
-#login:before{content:'VANTA';display:block;font:800 27px/1 Manrope,sans-serif;letter-spacing:.18em;margin-bottom:30px;color:#f0ece3}
-#login h2{font-size:22px!important;margin:0 0 18px!important}
-#login input{background:#202220!important;border-color:#303330!important;color:#f6f3ec!important}
-#login input::placeholder{color:#6f746e}
-#login form button{width:100%!important;background:#ece7dc!important;color:#1b1d1b!important;border-color:#ece7dc!important}
-#login form button[type=button]{background:#ffffff08!important;color:#aaaead!important;border-color:#ffffff10!important}
-#login .muted{color:#777c76!important}
-body:not(.novaAdminReady){padding:0 20px!important;background:radial-gradient(circle at 50% 20%,#2a2c28,#101110 65%)!important;min-height:100vh}
-body:not(.novaAdminReady)>#msg{display:block}
-body:not(.novaAdminReady)>noscript{color:#fff}
+#login:before{
+  content:'VANTA';
+  display:block;
+  margin-bottom:26px;
+  color:var(--ink);
+  font:800 26px/1 Manrope,sans-serif;
+  letter-spacing:.18em;
+}
+#login h2{margin:0 0 16px}
+#login .muted{margin:16px 0 0}
+#panel{display:none}
+body.novaAdminReady #login{display:none!important}
+body.novaAdminReady #panel{display:block!important}
 
+/* Global forms */
+form{display:grid;gap:12px}
+label{
+  display:block;
+  color:#4e534e;
+  font-size:12px;
+  font-weight:700;
+}
+input,select,textarea{
+  width:100%;
+  max-width:100%;
+  margin-top:6px;
+  padding:12px 13px;
+  color:var(--ink)!important;
+  -webkit-text-fill-color:var(--ink)!important;
+  background:#fff!important;
+  border:1px solid #d9dad3!important;
+  border-radius:11px!important;
+  outline:0;
+  opacity:1!important;
+}
+input::placeholder,textarea::placeholder{
+  color:#8a8e88!important;
+  -webkit-text-fill-color:#8a8e88!important;
+  opacity:1!important;
+}
+input:focus,select:focus,textarea:focus{
+  border-color:#90948d!important;
+  box-shadow:0 0 0 3px rgba(20,22,20,.08)!important;
+}
+textarea{resize:vertical}
+input[type=checkbox],input[type=radio]{
+  width:18px!important;
+  height:18px!important;
+  margin:0 8px 0 0!important;
+  accent-color:#222522;
+}
+input[type=color]{
+  min-height:44px;
+  padding:4px!important;
+}
+input[type=file]{background:var(--surface-2)!important}
+
+/* Buttons */
+button,
+form button,
+.row button,
+.order button,
+.novaSettingsGroup button,
+.novaVipAdminBox button,
+.promoAdmin button,
+#novaInboxRefresh{
+  min-height:40px;
+  padding:10px 14px;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  background:#222522!important;
+  border:1px solid #222522!important;
+  border-radius:10px!important;
+  font-weight:800;
+  transition:.15s ease;
+}
+button:hover{filter:brightness(.95)}
+button:disabled{opacity:.5;cursor:not-allowed}
+button[type=button],
+#reset,#videoRemove,#vantaDefaultDesign,#vantaRestoreDesign,
+#novaFaqReset,#novaSettingsReset{
+  color:#333633!important;
+  -webkit-text-fill-color:#333633!important;
+  background:#efefea!important;
+  border-color:#deded7!important;
+}
+.danger,.novaInboxDelete{
+  color:var(--bad)!important;
+  -webkit-text-fill-color:var(--bad)!important;
+  background:#fff3f3!important;
+  border-color:#eed4d7!important;
+}
+
+/* Toast */
+#msg{
+  position:fixed;
+  right:22px;
+  bottom:22px;
+  z-index:1000;
+  max-width:min(520px,calc(100vw - 30px));
+  margin:0;
+  padding:0;
+  min-height:0;
+  color:#fff!important;
+  font-size:12px;
+  font-weight:800;
+  pointer-events:none;
+}
+#msg:not(:empty){
+  padding:12px 15px;
+  background:#1f2b24;
+  border-radius:12px;
+  box-shadow:0 12px 35px rgba(0,0,0,.22);
+}
+
+/* Sidebar */
+#panel>nav{
+  position:fixed;
+  inset:0 auto 0 0;
+  z-index:50;
+  width:250px;
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+  padding:108px 14px 90px;
+  overflow-y:auto;
+  background:var(--dark)!important;
+  border:0!important;
+}
+#panel>nav:before{
+  content:'VANTA';
+  position:absolute;
+  top:35px;
+  left:25px;
+  color:#f5f2eb!important;
+  font:800 22px/1 Manrope,sans-serif;
+  letter-spacing:.18em;
+}
+#panel>nav:after{
+  content:'ADMIN CONTROL';
+  position:absolute;
+  top:68px;
+  left:27px;
+  color:#737973!important;
+  font:700 9px/1 Arial,sans-serif;
+  letter-spacing:.15em;
+}
+#panel>nav button{
+  width:100%;
+  min-height:44px;
+  padding:12px 14px!important;
+  text-align:left;
+  color:#9da39c!important;
+  -webkit-text-fill-color:#9da39c!important;
+  background:transparent!important;
+  border:1px solid transparent!important;
+  border-radius:11px!important;
+}
+#panel>nav button:hover{color:#fff!important;-webkit-text-fill-color:#fff!important;background:#ffffff08!important}
+#panel>nav button.selected{
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  background:#ffffff0b!important;
+  border-color:#ffffff0d!important;
+}
+#panel>nav button.selected:after{
+  content:'';
+  position:absolute;
+  left:0;
+  width:2px;
+  height:22px;
+  margin-top:-1px;
+  background:var(--accent);
+}
+#panel>nav button{position:relative}
+#panel>nav button:nth-child(1):before{content:'◫  '}
+#panel>nav button:nth-child(2):before{content:'≡  '}
+#panel>nav button:nth-child(3):before{content:'◇  '}
+#panel>nav button:nth-child(4):before{content:'⌁  '}
+#panel>nav button:nth-child(5):before{content:'◌  '}
+#panel>nav button:nth-child(6):before{content:'♢  '}
+
+#logout{
+  position:fixed;
+  left:15px;
+  bottom:18px;
+  z-index:60;
+  width:220px;
+  color:#aeb3ad!important;
+  -webkit-text-fill-color:#aeb3ad!important;
+  background:#ffffff08!important;
+  border:1px solid #ffffff10!important;
+}
+
+/* Page header */
+.vantaAdminShellHead{
+  max-width:1240px;
+  margin:0 auto 16px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+}
+.vantaAdminEyebrow{
+  display:block;
+  margin-bottom:6px;
+  color:#777b76!important;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.16em;
+}
+.vantaAdminShellHead h2{margin:0;font-size:34px}
+.vantaAdminShellHead p{margin:5px 0 0;color:var(--muted)!important;font-size:12px}
+.vantaAdminShellActions{display:flex;align-items:center;gap:8px}
+.vantaAdminShellActions a,.vantaAdminLive{
+  height:38px;
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  padding:0 13px;
+  color:#343733!important;
+  text-decoration:none;
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:999px;
+  font-size:11px;
+  font-weight:800;
+}
+.vantaAdminLive i{width:7px;height:7px;border-radius:50%;background:#4d9c6b}
+
+/* Main tabs: ALL light, ALL dark text */
+#productsTab,#ordersTab,#settingsTab,#dashboardTab,#chatTab,#vipTab{
+  max-width:1240px;
+  margin:0 auto;
+  color:var(--ink)!important;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+#productsTab *,#ordersTab *,#settingsTab *,#dashboardTab *,#chatTab *,#vipTab *{
+  text-shadow:none!important;
+}
+#productsTab:not([hidden]),#ordersTab:not([hidden]),#settingsTab:not([hidden]),
+#dashboardTab:not([hidden]),#chatTab:not([hidden]),#vipTab:not([hidden]){
+  display:block;
+}
+
+/* Subnav */
+.vantaAdminSubnav{
+  width:max-content;
+  max-width:100%;
+  display:flex;
+  gap:6px;
+  margin:0 0 14px;
+  padding:5px;
+  overflow:auto;
+  background:#e9e9e4;
+  border:1px solid #deded8;
+  border-radius:13px;
+}
+.vantaAdminSubnav button{
+  width:auto;
+  min-height:36px;
+  padding:8px 12px!important;
+  white-space:nowrap;
+  color:#686d67!important;
+  -webkit-text-fill-color:#686d67!important;
+  background:transparent!important;
+  border:0!important;
+  font-size:11px;
+}
+.vantaAdminSubnav button.active{
+  color:#171817!important;
+  -webkit-text-fill-color:#171817!important;
+  background:#fff!important;
+  box-shadow:0 2px 8px rgba(0,0,0,.06);
+}
+
+/* Common cards */
+#productForm,#settingsForm,#novaFaqForm,
+.novaSettingsGroup,.novaVipAdminBox,.novaProCard,.promoAdmin,.novaInbox,
+.vantaFaqPresets,.novaFaqCard,.novaInboxCard,.order,.row,.stat{
+  color:var(--ink)!important;
+  background:var(--surface)!important;
+  border:1px solid var(--line)!important;
+  border-radius:var(--r)!important;
+  box-shadow:var(--shadow)!important;
+}
+#productForm,#settingsForm,#novaFaqForm{padding:22px}
+.novaSettingsGroup,.novaVipAdminBox,.novaProCard,.novaInbox,.vantaFaqPresets,.novaFaqCard{padding:20px}
+.novaSettingsGroup,.novaVipAdminBox{margin:0 0 14px}
+.novaSettingsGroup h3,.novaVipAdminBox h3,.novaProCard h3,.vantaFaqPresets h3{margin:0 0 5px}
+.novaSettingsGroup p,.novaVipAdminBox p,.novaProCard p{margin-top:4px}
+
+/* Product admin */
+.vantaProductGuide{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:9px;
+  margin:0 0 14px;
+}
+.vantaProductGuide>div{
+  padding:14px;
+  color:var(--ink)!important;
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:14px;
+}
+.vantaProductGuide b{display:block;margin:3px 0;font-size:12px}
+.vantaProductGuide small{display:block;font-size:10px}
+.sizeGroup,.vantaVideoAdmin,.vantaWinterSettings,.vantaMarketingBox,.vantaCopyEditor,
+.vantaDesignAdvanced,.vantaBuilderGroup,.vantaDesignPreview{
+  color:var(--ink)!important;
+  background:var(--surface-2)!important;
+  border:1px solid #e5e5df!important;
+  border-radius:14px!important;
+  padding:15px!important;
+}
+.sizeChoices{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+.sizeChoices label{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  min-width:55px;
+  padding:9px 10px;
+  color:#333633!important;
+  background:#fff;
+  border:1px solid #deded8;
+  border-radius:9px;
+}
+#imagePreview,#videoPreview{
+  max-width:100%;
+  border:1px solid var(--line);
+  border-radius:13px;
+  background:#f2f2ee;
+}
+#list{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+}
+#list>.row{margin:0;padding:15px}
+.vantaProductRow{
+  display:grid!important;
+  grid-template-columns:66px minmax(0,1fr) auto!important;
+  gap:14px!important;
+  align-items:center!important;
+}
+.vantaProductThumb{
+  width:66px;height:78px;
+  display:grid;place-items:center;
+  overflow:hidden;
+  background:#efefe9;
+  border-radius:12px;
+  color:#9b9d98!important;
+  font:800 20px Manrope;
+}
+.vantaProductThumb img{width:100%;height:100%;object-fit:cover}
+.vantaProductRowBody{min-width:0}
+.vantaProductRowTop{display:flex;gap:8px;align-items:center}
+.vantaProductRowTop h3{margin:0;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vantaProductPrice{display:block;margin:4px 0;font:800 15px Manrope}
+.vantaAdminMeta{display:flex;gap:5px;flex-wrap:wrap}
+.vantaAdminMeta span{
+  padding:4px 7px;
+  color:#666a65!important;
+  background:#f0f0ec;
+  border-radius:999px;
+  font-size:9px;
+  font-weight:800;
+}
+.vantaProductActions{display:flex;gap:5px}
+
+/* Orders */
+#ordersList{display:grid;gap:10px}
+.order{margin:0;padding:18px}
+.vantaOrderCard{display:grid!important;gap:12px!important}
+.vantaOrderHead{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+.vantaOrderEyebrow{color:#888d87!important;font-size:9px;font-weight:800;letter-spacing:.12em}
+.vantaOrderHead h3{margin:4px 0;font-size:17px}
+.vantaOrderAmount{font:800 20px Manrope}
+.vantaOrderBadges{display:flex;gap:6px;flex-wrap:wrap}
+.vantaOrderCustomer{
+  display:grid;
+  grid-template-columns:minmax(150px,.5fr) minmax(0,1fr);
+  gap:8px;
+  padding:11px 12px;
+  color:#555a54!important;
+  background:#f7f7f3;
+  border-radius:11px;
+  font-size:11px;
+}
+.vantaOrderItems{overflow:hidden;border:1px solid #ecece6;border-radius:12px}
+.vantaOrderItems>div{display:flex;justify-content:space-between;gap:12px;padding:10px 12px;border-bottom:1px solid #efefe9;font-size:11px}
+.vantaOrderItems>div:last-child{border-bottom:0}
+.vantaOrderControls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.vantaOrderControl{
+  display:grid;
+  gap:5px;
+  padding:11px;
+  color:#555a54!important;
+  background:#fbfbf8;
+  border:1px solid #e8e8e2;
+  border-radius:12px;
+}
+.vantaOrderControl>span{color:#777b75!important;font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.07em}
+.vantaOrderFooter{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.vantaOrderFooter small{font-size:10px}
+.novaPaymentControl{
+  color:var(--ink)!important;
+  background:#f8f8f5!important;
+  border:1px solid var(--line)!important;
+}
+.novaPaymentTitle{color:#555a54!important}
+.novaPaymentSelect{color:var(--ink)!important;background:#fff!important}
+
+/* Promo */
+.promoAdmin{overflow:hidden;padding:0!important}
+.promoAdminTitle{
+  padding:20px;
+  color:var(--ink)!important;
+  background:#f5f5f1!important;
+  border-bottom:1px solid var(--line);
+}
+.promoAdminTitle *{color:var(--ink)!important}
+.promoAdminTitle h3{margin:5px 0}
+.promoAdminKicker{color:#777b75!important;font-size:10px;font-weight:800;letter-spacing:.12em}
+.promoAdmin #promoAdminForm{
+  display:grid;
+  grid-template-columns:minmax(0,1.3fr) minmax(100px,.6fr) auto;
+  gap:9px;
+  padding:18px;
+}
+.promoAdmin #promoAdminList{padding:0 18px 18px}
+.promoAdminRow{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  padding:11px 0;border-bottom:1px solid #ecece7;
+}
+.promoAdminRow button{margin-left:auto}
+
+/* Settings */
+.novaSettingsHead,.novaProHead{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  flex-wrap:wrap;
+  margin-bottom:14px;
+  padding:18px 20px;
+  color:var(--ink)!important;
+  background:#fff!important;
+  border:1px solid var(--line);
+  border-radius:16px;
+  box-shadow:var(--shadow);
+}
+.novaSettingsHead *,.novaProHead *{color:var(--ink)!important}
+.novaSettingsHead>div>span,.novaProHead>div>span{color:#777b75!important;font-size:10px;font-weight:800;letter-spacing:.15em}
+.novaSettingsHead h2,.novaProHead h2{margin:2px 0}
+.novaSettingsHead a{
+  padding:9px 12px;
+  color:#fff!important;
+  background:#222522;
+  border-radius:9px;
+  text-decoration:none;
+  font-weight:800;
+}
+.novaProHead>button{width:auto}
+.novaSettingsPreview{
+  display:grid;
+  gap:5px;
+  margin-bottom:14px;
+  padding:20px;
+  color:var(--ink)!important;
+  background:#f0f0eb!important;
+  border:1px solid #deded7!important;
+  border-radius:16px!important;
+}
+.novaSettingsPreview *{color:var(--ink)!important;opacity:1!important}
+.novaSettingsPreview small{color:#676c66!important}
+.novaSettingsPreview h3{margin:8px 0 0}
+.novaSettingsPreview p{margin:0}
+.novaPreviewImage{height:125px;margin-top:8px;background:#deded8 center/cover;border-radius:11px}
+#settingsForm{max-width:none}
+.vantaDesignEditorGrid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+}
+.vantaDesignChecks{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:8px;
+  margin:10px 0;
+}
+.vantaDesignChecks label,.vantaBuilderCheck{
+  display:flex;
+  align-items:center;
+  gap:7px;
+  padding:10px 11px;
+  color:#454944!important;
+  background:#fff;
+  border:1px solid #e2e2dc;
+  border-radius:10px;
+}
+.vantaDesignChecks input,.vantaBuilderCheck input{margin:0!important}
+.vantaDesignMiniPreview{
+  overflow:hidden;
+  color:var(--ink)!important;
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:12px;
+}
+.vantaMiniHead,.vantaMiniBottom{padding:10px;background:#f1f1ed;color:var(--ink)!important}
+.vantaMiniCards{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px}
+.vantaMiniPhoto{height:70px;background:#e5e5df;border-radius:8px}
+.vantaBuilderList,.vantaCategoryRows{display:grid;gap:8px}
+.vantaBuilderRow,.vantaCategoryRow{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:7px;
+  color:var(--ink)!important;
+  background:#fff;
+  border:1px solid #e1e1db;
+  border-radius:10px;
+}
+.vantaBuilderRow input,.vantaCategoryRow input{margin:0}
+.vantaCategoryAdd{display:flex;gap:8px;margin-top:10px}
+.vantaCategoryAdd input{margin:0}
+.novaSettingsActions{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+  padding:16px;
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:14px;
+}
+.novaSettingsLinks{display:flex;gap:8px;flex-wrap:wrap}
+.novaSettingsLinks h3,.novaSettingsLinks p{width:100%}
+
+/* Chat / FAQ */
+#vantaFaqPresetButtons{display:flex;gap:7px;flex-wrap:wrap}
+#vantaFaqPresetButtons button{width:auto}
+#novaFaqList{display:grid;gap:9px;margin-top:12px}
+.novaFaqCard{margin:0}
+.novaFaqCard strong,.novaFaqCard small{display:block}
+.novaFaqCard p{white-space:pre-wrap}
+
+/* VIP */
+.novaVipAdminBox form{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.novaVipAdminRow{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+  padding:10px 0;
+  border-bottom:1px solid #ecece7;
+}
+
+/* Analytics */
+#stats{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:10px;
+  margin-bottom:14px;
+}
+.stat{display:block;min-width:0;margin:0;padding:17px}
+.stat b{display:block;color:var(--ink)!important;font:800 25px Manrope}
+.stat p{margin:4px 0 0;color:#777b75!important;font-size:10px;text-transform:uppercase;letter-spacing:.08em}
+.novaProColumns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.novaProLine{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #ecece7}
+.novaProLine b{color:var(--ink)!important}
+#novaRevenueChart{display:flex;align-items:end;gap:8px;height:170px}
+.novaChartCol{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:end;gap:4px}
+.novaChartBar{width:min(100%,38px);min-height:4px;background:#2c302c;border-radius:5px 5px 2px 2px}
+.novaChartCol small{font-size:10px;white-space:nowrap}
+
+/* Status badges */
+.vantaAdminBadge{
+  display:inline-flex;
+  align-items:center;
+  width:max-content;
+  padding:5px 8px;
+  border-radius:999px;
+  color:#5f645e!important;
+  background:#efefea;
+  font:800 9px/1 Arial,sans-serif;
+  letter-spacing:.04em;
+}
+.vantaAdminBadge.is-active,.vantaAdminBadge.pay-paid,.vantaAdminBadge.state-confirmed{color:var(--good)!important;background:#e9f4ec}
+.vantaAdminBadge.is-off,.vantaAdminBadge.pay-cancelled,.vantaAdminBadge.state-cancelled{color:var(--bad)!important;background:#f7ebec}
+.vantaAdminBadge.pay-unpaid,.vantaAdminBadge.state-new{color:var(--warn)!important;background:#f5f0e5}
+.vantaAdminEmpty{padding:28px 16px;text-align:center;color:#777b75;background:#fafaf7;border:1px dashed #d8d9d3;border-radius:14px}
+
+/* Mobile */
 @media(max-width:1100px){
- body{padding-left:254px!important;padding-right:22px!important}
- #panel>nav{width:224px!important}
- #logout{width:192px!important}
- #stats{grid-template-columns:repeat(3,minmax(0,1fr))!important}
- #list{grid-template-columns:1fr!important}
- .vantaDesignChecks{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  body{padding-left:246px;padding-right:20px}
+  #panel>nav{width:218px}
+  #logout{width:188px}
+  #stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #list{grid-template-columns:1fr}
+  .vantaDesignChecks{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media(max-width:720px){
- body{padding:18px 12px calc(96px + env(safe-area-inset-bottom))!important}
- .vantaAdminShellHead{margin:0 2px 12px;align-items:flex-start}
- .vantaAdminShellActions a{display:none}
- .vantaAdminLive{height:32px;padding:0 10px}
- .vantaAdminShellHead h2{font-size:26px!important}
- #panel>nav{position:fixed!important;left:8px!important;right:8px!important;bottom:calc(8px + env(safe-area-inset-bottom))!important;top:auto!important;width:auto!important;height:68px!important;padding:6px!important;border-radius:18px!important;display:flex!important;flex-direction:row!important;gap:4px!important;z-index:900!important;box-shadow:0 18px 50px #0005!important;overflow-x:auto!important}
- #panel>nav:before,#panel>nav:after{display:none!important}
- #panel>nav button{flex:1 0 64px!important;min-width:64px!important;width:auto!important;padding:8px 7px!important;text-align:center!important;font-size:9px!important;line-height:1.15!important}
- #panel>nav button:before{display:block!important;font-size:17px!important;margin-bottom:4px!important}
- #panel>nav button.selected:after{left:16px;right:16px;top:auto;bottom:1px;width:auto;height:2px}
- #logout{position:static!important;width:auto!important;margin:12px 0 0 auto!important;display:block!important;background:#eee!important;color:#555!important;border-color:#ddd!important}
- .vantaAdminSubnav{width:100%!important;flex-wrap:nowrap!important}
- #productForm,#settingsForm,#novaFaqForm,.novaSettingsGroup,.novaProCard,.novaVipAdminBox,.promoAdmin,.novaInbox,.vantaFaqPresets{padding:16px!important;border-radius:16px!important}
- .vantaProductGuide{grid-template-columns:repeat(2,minmax(0,1fr))!important}
- #stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
- .stat b{font-size:21px!important}
- .vantaDesignChecks{grid-template-columns:repeat(2,minmax(0,1fr))!important}
- .vantaDesignEditorGrid{grid-template-columns:1fr!important}
- input,select,textarea{font-size:16px!important}
- #msg{left:12px;right:12px;bottom:calc(88px + env(safe-area-inset-bottom));max-width:none}
- #login{margin:7vh auto!important;padding:26px 20px!important}
+  body{padding:16px 12px calc(92px + env(safe-area-inset-bottom))}
+  .vantaAdminShellHead{align-items:flex-start;margin:0 2px 12px}
+  .vantaAdminShellHead h2{font-size:27px}
+  .vantaAdminShellActions a{display:none}
+  .vantaAdminLive{height:32px;padding:0 10px}
+  #panel>nav{
+    position:fixed;
+    left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));top:auto;
+    width:auto;height:68px;
+    flex-direction:row;
+    gap:4px;
+    padding:6px;
+    overflow-x:auto;
+    border-radius:17px;
+    box-shadow:0 18px 50px rgba(0,0,0,.35);
+  }
+  #panel>nav:before,#panel>nav:after{display:none}
+  #panel>nav button{
+    flex:1 0 64px;
+    min-width:64px;
+    width:auto;
+    padding:7px 5px!important;
+    text-align:center;
+    font-size:9px;
+    line-height:1.15;
+  }
+  #panel>nav button:before{display:block;font-size:17px;margin-bottom:3px}
+  #panel>nav button.selected:after{left:18px;bottom:1px;width:calc(100% - 36px);height:2px;margin:0}
+  #logout{position:static;width:auto;margin:10px 0 0 auto;display:block;color:#555!important;background:#eee!important;border-color:#ddd!important}
+  .vantaAdminSubnav{width:100%;flex-wrap:nowrap}
+  #productForm,#settingsForm,#novaFaqForm,.novaSettingsGroup,.novaVipAdminBox,.novaProCard,.novaInbox,.vantaFaqPresets,.novaFaqCard{padding:15px}
+  .vantaProductGuide{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .vantaProductRow{grid-template-columns:54px minmax(0,1fr)!important}
+  .vantaProductThumb{width:54px;height:66px}
+  .vantaProductActions{grid-column:1/-1;width:100%}
+  .vantaProductActions button{flex:1}
+  .vantaOrderCustomer,.vantaOrderControls{grid-template-columns:1fr}
+  .vantaOrderFooter{align-items:flex-start;flex-direction:column}
+  .vantaOrderFooter .danger{width:100%}
+  .promoAdmin #promoAdminForm{grid-template-columns:1fr}
+  .vantaDesignEditorGrid{grid-template-columns:1fr}
+  .vantaDesignChecks{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .novaProColumns{grid-template-columns:1fr}
+  #stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  input,select,textarea{font-size:16px}
+  #msg{left:12px;right:12px;bottom:calc(86px + env(safe-area-inset-bottom));max-width:none}
+  #login{margin:6vh auto;padding:24px 20px}
 }
 @media(max-width:430px){
- .vantaProductGuide{grid-template-columns:1fr!important}
- #stats{grid-template-columns:1fr 1fr!important}
- .vantaDesignChecks{grid-template-columns:1fr 1fr!important}
- .vantaAdminShellActions{display:none}
-}
-</style><style id="vanta-control-2-data-cards">
-.vantaProductRow{display:grid!important;grid-template-columns:66px minmax(0,1fr) auto!important;gap:14px!important;align-items:center!important}
-.vantaProductThumb{width:66px;height:78px;border-radius:12px;background:#efefe9;display:grid;place-items:center;overflow:hidden;font:800 20px Manrope;color:#a6a69e}
-.vantaProductThumb img{width:100%;height:100%;object-fit:cover;display:block}
-.vantaProductRowBody{min-width:0}.vantaProductRowTop{display:flex;align-items:center;gap:8px}.vantaProductRowTop h3{margin:0;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.vantaProductPrice{display:block;font:800 15px/1.3 Manrope;margin:5px 0;color:#242624}.vantaAdminMeta{display:flex;gap:5px;flex-wrap:wrap}.vantaAdminMeta span{font-size:9px;font-weight:800;color:#777a75;background:#f2f2ed;border-radius:999px;padding:4px 7px}
-.vantaProductActions{display:flex;gap:5px;align-self:center}
-.vantaAdminBadge{display:inline-flex;align-items:center;width:max-content;border-radius:999px;padding:5px 8px;font:800 9px/1 Arial,sans-serif;letter-spacing:.05em;background:#f0f0eb;color:#72756f}
-.vantaAdminBadge.is-active,.vantaAdminBadge.pay-paid,.vantaAdminBadge.state-confirmed{background:#e9f4ec;color:#397052}.vantaAdminBadge.is-off,.vantaAdminBadge.pay-cancelled,.vantaAdminBadge.state-cancelled{background:#f6ebec;color:#9b5057}.vantaAdminBadge.pay-unpaid,.vantaAdminBadge.state-new{background:#f5f0e5;color:#7c6844}
-.vantaOrderCard{display:grid!important;gap:13px!important}.vantaOrderHead{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}.vantaOrderEyebrow{font:800 9px/1 Arial,sans-serif;letter-spacing:.14em;color:#aaa}.vantaOrderHead h3{margin:5px 0 3px;font-size:17px}.vantaOrderHead .muted{margin:0!important;font-size:10px}.vantaOrderAmount{font:800 20px/1 Manrope;white-space:nowrap}
-.vantaOrderBadges{display:flex;gap:6px;flex-wrap:wrap}.vantaOrderCustomer{display:grid;grid-template-columns:minmax(150px,.5fr) minmax(0,1fr);gap:8px;padding:11px 12px;border-radius:11px;background:#f7f7f3;font-size:11px;color:#626660}.vantaOrderCustomer span:last-child{overflow-wrap:anywhere}
-.vantaOrderItems{border:1px solid #ecece6;border-radius:12px;overflow:hidden}.vantaOrderItems>div{display:flex;justify-content:space-between;gap:12px;padding:10px 12px;border-bottom:1px solid #efefe9;font-size:11px}.vantaOrderItems>div:last-child{border-bottom:0}.vantaOrderItems b{font-size:10px;color:#777;white-space:nowrap}
-.vantaOrderControls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.vantaOrderControl{display:grid;gap:6px;padding:11px;border-radius:12px;border:1px solid #e8e8e2;background:#fbfbf8}.vantaOrderControl>span{font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:#8c8f89}.vantaOrderControl select{max-width:none!important;background:#fff!important}
-.vantaOrderFooter{display:flex;align-items:center;justify-content:space-between;gap:12px}.vantaOrderFooter small{color:#969991;font-size:10px}.vantaOrderFooter .danger{min-height:36px!important;white-space:nowrap}
-.vantaAdminEmpty{padding:32px 18px;text-align:center;border:1px dashed #d8d9d3;border-radius:16px;color:#959891;background:#fafaf7;font-size:12px}
-@media(max-width:720px){.vantaProductRow{grid-template-columns:54px minmax(0,1fr)!important}.vantaProductThumb{width:54px;height:66px}.vantaProductActions{grid-column:1/-1;width:100%}.vantaProductActions button{flex:1}.vantaOrderCustomer,.vantaOrderControls{grid-template-columns:1fr}.vantaOrderFooter{align-items:flex-start;flex-direction:column}.vantaOrderFooter .danger{width:100%}}
-</style><style id="vanta-admin-text-only-fix">
-/* FINAL text contrast layer — colors only, no layout/background changes */
-body.novaAdminReady #panel{color:#171817!important;-webkit-text-fill-color:#171817!important}
-
-/* All normal/light admin content */
-body.novaAdminReady #productsTab :where(h1,h2,h3,h4,h5,p,label,strong,span,small,a,div),
-body.novaAdminReady #ordersTab :where(h1,h2,h3,h4,h5,p,label,strong,span,small,a,div),
-body.novaAdminReady #settingsTab :where(h1,h2,h3,h4,h5,p,label,strong,span,small,a,div),
-body.novaAdminReady #dashboardTab :where(h1,h2,h3,h4,h5,p,label,strong,span,small,a,div),
-body.novaAdminReady #chatTab :where(h1,h2,h3,h4,h5,p,label,strong,span,small,a,div),
-body.novaAdminReady #vipTab :where(h1,h2,h3,h4,h5,p,label,strong,span,small,a,div){
-  color:#171817!important;
-  -webkit-text-fill-color:#171817!important;
-}
-
-/* Form values */
-body.novaAdminReady #panel input:not([type="color"]),
-body.novaAdminReady #panel select,
-body.novaAdminReady #panel textarea,
-body.novaAdminReady #panel option{
-  color:#171817!important;
-  -webkit-text-fill-color:#171817!important;
-  opacity:1!important;
-}
-body.novaAdminReady #panel input::placeholder,
-body.novaAdminReady #panel textarea::placeholder{
-  color:#7b7e78!important;
-  -webkit-text-fill-color:#7b7e78!important;
-  opacity:1!important;
-}
-
-/* Muted/help copy */
-body.novaAdminReady #panel .muted,
-body.novaAdminReady #panel small,
-body.novaAdminReady #panel .vantaOrderEyebrow{
-  color:#666a65!important;
-  -webkit-text-fill-color:#666a65!important;
-  opacity:1!important;
-}
-
-/* Preview must always be readable */
-body.novaAdminReady #novaSettingsPreview,
-body.novaAdminReady #novaSettingsPreview *{
-  color:#171817!important;
-  -webkit-text-fill-color:#171817!important;
-  opacity:1!important;
-}
-
-/* Normal links on light backgrounds */
-body.novaAdminReady #settingsTab a:not(.novaSettingsHead a),
-body.novaAdminReady #dashboardTab a:not(.novaProHead a){
-  color:#30332f!important;
-  -webkit-text-fill-color:#30332f!important;
-}
-
-/* Buttons: dark button = light text */
-body.novaAdminReady #panel button{
-  -webkit-text-fill-color:currentColor!important;
-}
-body.novaAdminReady #panel form button:not([type="button"]),
-body.novaAdminReady #panel .row button:not(.danger),
-body.novaAdminReady #panel .order button:not(.danger),
-body.novaAdminReady #panel .novaSettingsGroup button:not(#vantaDefaultDesign):not(#vantaRestoreDesign),
-body.novaAdminReady #panel .promoAdmin button,
-body.novaAdminReady #panel #novaInboxRefresh,
-body.novaAdminReady #panel .novaVipAdminBox button{
-  color:#fff!important;
-  -webkit-text-fill-color:#fff!important;
-}
-body.novaAdminReady #panel button[type="button"],
-body.novaAdminReady #panel #reset,
-body.novaAdminReady #panel #videoRemove,
-body.novaAdminReady #panel #vantaDefaultDesign,
-body.novaAdminReady #panel #vantaRestoreDesign{
-  color:#313431!important;
-  -webkit-text-fill-color:#313431!important;
-}
-body.novaAdminReady #panel .danger,
-body.novaAdminReady #panel .novaInboxDelete{
-  color:#9d3f46!important;
-  -webkit-text-fill-color:#9d3f46!important;
-}
-
-/* Dark top cards stay light */
-body.novaAdminReady .novaSettingsHead,
-body.novaAdminReady .novaSettingsHead *,
-body.novaAdminReady .novaProHead,
-body.novaAdminReady .novaProHead *{
-  color:#f5f2ea!important;
-  -webkit-text-fill-color:#f5f2ea!important;
-}
-body.novaAdminReady .novaSettingsHead .muted,
-body.novaAdminReady .novaProHead .muted{
-  color:#a6aaa4!important;
-  -webkit-text-fill-color:#a6aaa4!important;
-}
-body.novaAdminReady .novaSettingsHead a,
-body.novaAdminReady .novaProHead button{
-  color:#f5f2ea!important;
-  -webkit-text-fill-color:#f5f2ea!important;
-}
-
-/* Main dark sidebar stays light */
-body.novaAdminReady #panel>nav,
-body.novaAdminReady #panel>nav *,
-body.novaAdminReady #logout{
-  color:#a9aea8!important;
-  -webkit-text-fill-color:#a9aea8!important;
-}
-body.novaAdminReady #panel>nav button.selected{
-  color:#fff!important;
-  -webkit-text-fill-color:#fff!important;
-}
-
-/* Segmented sub navigation is light */
-body.novaAdminReady .vantaAdminSubnav button{
-  color:#666a65!important;
-  -webkit-text-fill-color:#666a65!important;
-}
-body.novaAdminReady .vantaAdminSubnav button.active{
-  color:#171817!important;
-  -webkit-text-fill-color:#171817!important;
-}
-
-/* Header above page */
-body.novaAdminReady .vantaAdminShellHead,
-body.novaAdminReady .vantaAdminShellHead *{
-  color:#171817!important;
-  -webkit-text-fill-color:#171817!important;
-}
-body.novaAdminReady .vantaAdminShellHead p,
-body.novaAdminReady .vantaAdminEyebrow{
-  color:#747872!important;
-  -webkit-text-fill-color:#747872!important;
-}
-
-/* Semantic badges preserve status colors */
-body.novaAdminReady .vantaAdminBadge.is-active,
-body.novaAdminReady .vantaAdminBadge.pay-paid,
-body.novaAdminReady .vantaAdminBadge.state-confirmed{
-  color:#2f6a4a!important;-webkit-text-fill-color:#2f6a4a!important
-}
-body.novaAdminReady .vantaAdminBadge.is-off,
-body.novaAdminReady .vantaAdminBadge.pay-cancelled,
-body.novaAdminReady .vantaAdminBadge.state-cancelled{
-  color:#9c4d56!important;-webkit-text-fill-color:#9c4d56!important
-}
-body.novaAdminReady .vantaAdminBadge.pay-unpaid,
-body.novaAdminReady .vantaAdminBadge.state-new{
-  color:#7e6944!important;-webkit-text-fill-color:#7e6944!important
+  .vantaProductGuide{grid-template-columns:1fr}
+  .vantaDesignChecks{grid-template-columns:1fr 1fr}
+  .vantaAdminShellActions{display:none}
 }
 </style></head><body><h1>VANTA SHOP / ADMIN</h1><p class="muted">Зөвхөн зөвшөөрөгдсөн админ бараа удирдана.</p><p id="msg" role="status"></p><noscript>Админ самбарыг нээхийн тулд JavaScript идэвхжүүлнэ үү.</noscript><section id="login" style="display:block"><h2>🔐 Админ нэвтрэх</h2><form id="loginForm"><input id="email" type="email" placeholder="Админ имэйл" required autocomplete="email"><input id="adminOtp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="6 оронтой код" hidden><input id="adminPassword" type="password" autocomplete="current-password" placeholder="Одоогийн нууц үг" hidden><button id="adminLoginSubmit">Код авах</button><button type="button" id="adminOtpReset" hidden>Имэйл солих</button><button type="button" id="adminPasswordToggle">Нууц үгээр нэвтрэх</button></form><p class="muted" id="adminLoginHint">Үндсэн арга: имэйл OTP. Код ирэхгүй бол доорх нууц үгийн fallback-ийг ашиглаж болно.</p></section><section id="panel"><div class="vantaAdminShellHead"><div class="vantaAdminShellCopy"><span class="vantaAdminEyebrow">VANTA / CONTROL 2.0</span><h2 id="vantaAdminPageTitle">Бараа</h2><p id="vantaAdminPageHint">Каталог, үнэ, үлдэгдлээ удирдана.</p></div><div class="vantaAdminShellActions"><a href="index.html" target="_blank" rel="noopener">Сайт нээх ↗</a><span class="vantaAdminLive"><i></i> LIVE</span></div></div><button id="logout">Гарах</button><nav><button type="button" class="selected" data-tab="products">Бараа</button><button type="button" data-tab="orders">Захиалга</button><button type="button" data-tab="settings">Сайтын тохиргоо</button><button type="button" data-tab="dashboard">Тойм</button><button type="button" data-tab="chat">Чат FAQ</button><button type="button" data-tab="vip">👑 VIP CLUB</button></nav><div id="vipTab" hidden><h2>👑 VANTA VIP CLUB</h2><p class="muted">Гишүүд, оноо, түвшин болон урамшууллын тохиргоо</p><section class="novaVipAdminBox"><h3>VIP тохиргоо</h3><form id="novaVipSettingsForm"><label>1 оноо авах дүн (₮)<input type="number" id="vipMnt" min="100" required></label><label>Silver босго (оноо)<input type="number" id="vipSilver" min="1" required></label><label>Gold босго (оноо)<input type="number" id="vipGold" min="2" required></label><label>Silver хөнгөлөлт (%)<input type="number" id="vipSilverDiscount" min="0" max="50" required></label><label>Gold хөнгөлөлт (%)<input type="number" id="vipGoldDiscount" min="0" max="50" required></label><button type="submit">Тохиргоо хадгалах</button></form><p id="novaVipSettingsMsg" role="status"></p><small>Checkout дээр VIP болон купоны хөнгөлөлтөөс хамгийн өндөр хувь автоматаар тооцогдоно.</small></section><section class="novaVipAdminBox"><h3>Оноо залруулах</h3><form id="novaVipAdjustForm"><label>Хэрэглэгчийн ID<input id="vipAdjustUser" required placeholder="UUID"></label><label>Нэмэх / хасах оноо<input id="vipAdjustPoints" type="number" required step="1" placeholder="Жишээ: 50 эсвэл -20"></label><label>Шалтгаан<input id="vipAdjustReason" required minlength="3" maxlength="500"></label><button type="submit">Оноо залруулах</button></form><p id="novaVipAdjustMsg" role="status"></p></section><section class="novaVipAdminBox"><h3>VIP гишүүд <button type="button" id="novaVipReload">Шинэчлэх ↻</button></h3><div id="novaVipMemberList"></div></section><section class="novaVipAdminBox"><h3>Сүүлийн онооны түүх</h3><div id="novaVipLedgerList"></div></section></div><div id="productsTab"><h2>📦 Бараа удирдах</h2><p class="muted">Доорх дарааллаар бөглөөд “Бараа хадгалах” дарна. Бараагаа засах бол доорх жагсаалтаас сонгоно.</p><div class="vantaProductGuide"><div>① <b>Нэр, ангилал, үнэ</b><small>Үндсэн мэдээллээ оруул</small></div><div>② <b>Зураг, размер, өнгө</b><small>Хэрэглэгчид харагдах сонголтууд</small></div><div>③ <b>Үлдэгдэл, тайлбар</b><small>Размер тус бүрийн тоог шалга</small></div><div>④ <b>Хадгалах</b><small>Нийтэд харагдах эсэхээ сонго</small></div></div><form id="productForm"><input type="hidden" id="pid"><input id="name" placeholder="Жишээ: VANTA Oversized Hoodie" required maxlength="160"><label>Барааны ангилал<select id="category" required><option value="">Ангилал сонгох</option><option value="Футболк">Футболк</option><option value="Цамц">Цамц</option><option value="Худи">Худи</option><option value="Өмд">Өмд</option><option value="Куртка">Куртка</option><option value="Гутал">Гутал</option><option value="SET / Хослол">SET / Хослол</option></select></label><input id="price" type="number" min="0" step="1" placeholder="Зарах үнэ · жишээ 89000 (₮)" required><label>Өртөг үнэ (₮) — ашиг тооцоход<input id="cost" type="number" min="0" step="1" value="0" placeholder="Жишээ: 55000"></label><label>Хямдралын өмнөх үнэ (₮) — SALE хийх бол бөглөнө<input id="oldPrice" type="number" min="0" step="1" placeholder="Жишээ: 120000"></label><label>Барааны төрөл<select id="fulfillmentType"><option value="ready">📦 БЭЛЭН (Монголд байгаа)</option><option value="preorder">✈️ ЗАХИАЛГААР (Хятадаас авчрах)</option></select></label><div id="deliveryDaysFields" hidden><label>Ирэх хамгийн бага хоног<input id="deliveryMin" type="number" min="1" max="365" placeholder="Жишээ: 7"></label><label>Ирэх хамгийн их хоног<input id="deliveryMax" type="number" min="1" max="365" placeholder="Жишээ: 14"></label></div><input id="stock" type="number" min="0" step="1" placeholder="Нийт үлдэгдэл (ширхэг)" required><label>Үндсэн зураг upload (JPG, PNG, WEBP, GIF · 5MB хүртэл)<input id="imageFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif"></label><img id="imagePreview" alt="Барааны зураг" hidden style="width:160px;max-height:210px;object-fit:cover;border-radius:10px"><input id="image" type="url" placeholder="Эсвэл зургийн https:// URL"><div class="sizeGroup" id="regularSizeGroup"><strong>Байгаа размеруудаа сонгоно уу</strong><p class="muted">Зөвхөн сонгосон размерууд дэлгүүр дээр харагдана.</p><div class="sizeChoices" id="sizeChoices"><label><input type="checkbox" value="XS"> XS</label><label><input type="checkbox" value="S"> S</label><label><input type="checkbox" value="M"> M</label><label><input type="checkbox" value="L"> L</label><label><input type="checkbox" value="XL"> XL</label><label><input type="checkbox" value="2XL"> 2XL</label><label><input type="checkbox" value="3XL"> 3XL</label></div><label>Бусад размер (байвал, таслалаар)<input id="sizes" placeholder="Жишээ: 28, 30, 32"></label></div><div id="shoeSizeGroup" class="sizeGroup" hidden><strong>Гутлын размер (35–46)</strong><div class="sizeChoices" id="shoeSizeChoices"></div></div><div id="setSizeGroup" class="sizeGroup" hidden><strong>SET / Хослолын размер</strong><p class="muted">Дээд ба доод хувцасны размерыг тус тусад нь сонгоно.</p><label>Дээд хувцас</label><div id="topSizeChoices" class="sizeChoices"></div><label>Доод хувцас</label><div id="bottomSizeChoices" class="sizeChoices"></div></div><div class="sizeGroup"><strong>Байгаа өнгөнүүдээ сонгоно уу</strong><p class="muted">Сонгосон өнгө л дэлгүүр дээр харагдана.</p><div class="sizeChoices" id="colorChoices"></div><label>Бусад өнгө (байвал, таслалаар)<input id="colors" placeholder="Жишээ: Крем, Бор шаргал"></label></div><div class="sizeGroup" id="inventoryGroup"><strong>📊 Размер бүрийн үлдэгдэл</strong><p class="muted">Эхлээд дээрээс размер сонго. Дараа нь размер тус бүрийн тоог энд оруул. Жишээ: S = 3, M = 5, L = 2. Эдгээр тоо хэрэглэгчид харагдана. Хоосон орхивол нийт үлдэгдлийг ашиглана.</p><div id="sizeInventory"></div></div><label>Нэмэлт зураг upload (олныг сонгож болно)<input id="galleryFiles" type="file" multiple accept="image/jpeg,image/png,image/webp,image/gif"></label><label>Нэмэлт зургууд (URL-уудыг таслалаар)<textarea id="gallery" rows="3" placeholder="https://..., https://..."></textarea></label><div class="vantaVideoAdmin"><h3>🎬 Барааны видео</h3><p>MP4 / WebM видео оруулах эсвэл шууд видео URL ашиглаж болно. 20MB хүртэл, богино видео санал болгож байна.</p><label>Видео файл сонгох<input id="videoFile" type="file" accept="video/mp4,video/webm"></label><label>Эсвэл видео холбоос (HTTPS, MP4/WebM)<input id="videoUrl" type="url" placeholder="https://example.com/product.mp4"></label><video id="videoPreview" controls playsinline preload="metadata" hidden></video><button type="button" id="videoRemove">Видеог хасах</button></div><label>Барааны тайлбар<textarea id="description" rows="3" placeholder="Материал, загвар, арчилгаа..."></textarea></label><label><input id="active" type="checkbox" checked> Нийтэд харагдах</label><button type="submit">✓ Бараа хадгалах</button><button type="button" id="reset">＋ Шинэ бараа эхлүүлэх</button></form><h2>Бараанууд</h2><div id="list"></div></div><div id="ordersTab" hidden><h2>Захиалгууд</h2><section class="promoAdmin"><div class="promoAdminTitle"><div class="promoAdminKicker">✦ VANTA / REWARDS <span>ADMIN CONTROL</span></div><span>MARKETING / DISCOUNTS</span><h3>Купон &amp; хөнгөлөлт <span>✦</span></h3><p>Кодыг үүсгээд идэвхжүүлснээр хэрэглэгч захиалгандаа ашиглах боломжтой.</p></div><form id="promoAdminForm"><input aria-label="Купон код" id="adminPromoCode" placeholder="Жишээ: VANTA10" pattern="[A-Za-z0-9_-]{3,30}" maxlength="30" required><input aria-label="Хямдралын хувь" id="adminPromoPercent" type="number" min="1" max="90" placeholder="Хувь (%)" required><button type="submit">КОД ХАДГАЛАХ +</button></form><p id="adminPromoMsg"></p><div id="promoAdminList"></div></section><section class="novaInbox"><h2>💬 Хэрэглэгчийн мессеж <span id="novaInboxBadge"></span></h2><button type="button" id="novaInboxRefresh">Мессеж шинэчлэх ↻</button><div id="novaInboxList"></div></section><div id="ordersList"></div></div><div id="settingsTab" hidden><div class="novaSettingsHead"><div><span>STORE CONTROL CENTER</span><h2>⚙️ Сайтын тохиргоо</h2><p class="muted">Энд хадгалсан мэдээлэл хэрэглэгчийн сайт дээр шинэчлэгдэнэ.</p></div><a href="index.html" target="_blank" rel="noopener">↗ Сайтаа нээх</a></div><div class="novaSettingsPreview" id="novaSettingsPreview"><small>САЙТЫН УРЬДЧИЛСАН ХАРАГДАЦ</small><strong id="novaPreviewBrand">VANTA SHOP</strong><span id="novaPreviewAnnouncement"></span><h3 id="novaPreviewTitle"></h3><p id="novaPreviewSubtitle"></p><div id="novaPreviewImage" class="novaPreviewImage"></div></div><form id="settingsForm" class="wide novaSettingsForm"><div class="novaSettingsGroup"><h3>01 · Дэлгүүрийн үндсэн мэдээлэл</h3><p>Сайтын нэр, дээд зарлал болон нүүр хэсгийн текст</p><label>Дэлгүүрийн нэр<input id="setBrand" required></label><label>Дээд зарлал<input id="setAnnouncement"></label><label>Нүүр хуудасны гарчиг<input id="setTitle" required></label><label>Нүүр хуудасны тайлбар<textarea id="setSubtitle" rows="3"></textarea></label><label>Нүүр зураг URL<input id="setImage" type="url" placeholder="https://..."></label><label>Лого зураг URL (сонголттой)<input id="vantaLogoUrl" type="url" placeholder="https://.../logo.png"></label><small>Зураг оруулахдаа олон нийтэд нээлттэй HTTPS URL ашиглана. Өөрийн компьютерээс шууд upload хийх боломж одоогоор байхгүй.</small></div><div class="novaSettingsGroup"><h3>02 · Холбоо барих</h3><p>Хэрэглэгчид харагдах холбоо барих сувгууд</p><label>Утас<input id="setPhone"></label><label>Имэйл<input id="setEmail" type="email"></label><label>Instagram холбоос<input id="setInstagram" type="url"></label></div><div class="novaSettingsGroup"><h3>03 · Хүргэлт ба төлбөр</h3><p>Хүргэлт болон хэрэглэгчид харагдах банкны мэдээлэл</p><label>Хүргэлтийн мэдээлэл<textarea id="setShipping"></textarea></label><label>Хүргэлтийн суурь тариф (₮, 0 бол тохироогүй)<input id="setDeliveryFee" type="number" min="0" max="1000000" step="100" value="0"></label><div class="vantaDesignEditorGrid"><label>Банкны нэр<input id="setBankName" maxlength="80" placeholder="ХААН БАНК"></label><label>Данс эзэмшигч<input id="setBankHolder" maxlength="120" placeholder="Нэр"></label><label>IBAN / дансны дугаар<input id="setBankIban" maxlength="60" placeholder="MN..."></label><label>Төлбөрийн лавлах утас<input id="setPaymentPhone" maxlength="30" placeholder="Утас"></label></div></div><div class="novaSettingsGroup" id="vantaSiteDesignEditor"><div class="vantaWinterSettings" style="border:1px solid #d9e5ed;border-radius:14px;background:#f2f8fc;padding:17px;margin:0 0 22px"><h4 style="margin:0 0 8px">✦ Season Mode · Улирлын загвар</h4><p style="font-size:12px;margin:0 0 12px">Улирлын өнгө аясыг нэг сонголтоор удирдана. Base сонговол үндсэн дизайн яг хэвээр үлдэнэ.</p><label>Улирлын горим<select id="vantaSeason"><option value="base">Base · Үндсэн</option><option value="winter" selected>Winter · Цастай</option><option value="spring">Spring · Зөөлөн</option><option value="summer">Summer · Дулаан</option><option value="autumn">Autumn · Намрын</option></select></label><input type="checkbox" id="vantaWinterEnabled" checked hidden aria-hidden="true"><label>Цасны хэмжээ<select id="vantaWinterIntensity"><option value="light">Light · Зөөлөн</option><option value="medium" selected>Medium · Дунд</option><option value="heavy">Heavy · Их</option></select></label><label>Цасны хурд<select id="vantaWinterSpeed"><option value="slow">Удаан</option><option value="medium" selected>Дунд</option><option value="fast">Хурдан</option></select></label><p>Унтраахад үндсэн өнгөний загвар хэвээр үлдэнэ. Доорх хадгалах товчийг дарна уу.</p></div><h3>04 · Сайтын дизайн удирдах</h3><div class="vantaDesignChecks"><label><input type="checkbox" id="vantaShowChat" checked> Чат</label><label><input type="checkbox" id="vantaShowVip" checked> VIP цэс</label><label><input type="checkbox" id="vantaShowRecent" checked> Сүүлд үзсэн</label><label><input type="checkbox" id="vantaShowReviews" checked> Үнэлгээ</label><label><input type="checkbox" id="vantaShowWishlist" checked> Дуртай</label><label><input type="checkbox" id="vantaShowOrderTracking" checked> Захиалга шалгах</label><label><input type="checkbox" id="vantaShowFacebook" checked> Facebook</label></div><div class="vantaMarketingBox"><h4>⚡ Marketing / Flash Sale</h4><label style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="vantaFlashEnabled"> Flash Sale banner</label><div class="vantaDesignEditorGrid"><label>Гарчиг<input id="vantaFlashTitle" maxlength="70" placeholder="FLASH SALE"></label><label>Код<input id="vantaFlashCode" maxlength="30" placeholder="VANTA10"></label><label>Дуусах хугацаа<input id="vantaFlashEnd" type="datetime-local"></label></div></div><button type="button" id="vantaBackupDesign">Тохиргоо backup татах</button> <button type="button" id="vantaRestoreDesign">Backup сэргээх</button> <button type="button" id="vantaDefaultDesign">Анхны дизайн</button><input type="file" id="vantaBackupFile" accept=".json,application/json" hidden><p class="muted">Сэргээсний дараа хадгалах товч дарна. Бараа, захиалга өөрчлөгдөхгүй.</p><p>Өнгө, нүүр хэсгийн бичвэр, харагдах хэсгүүдийг админаасаа удирдана. Өөрчлөлт хадгалсны дараа сайт дээр харагдана.</p><div class="vantaCopyEditor"><h4>✎ Customer-facing бичвэрүүд</h4><div class="vantaDesignEditorGrid"><label>Trust bar<input id="vantaTrustText" maxlength="180" placeholder="Таны стиль, таны сонголт"></label><label>Footer tagline<input id="vantaFooterTagline" maxlength="120" placeholder="Wear your vibe. Own your style."></label><label>Хүргэлтийн тайлбар<textarea id="vantaDeliveryPolicy" rows="4" maxlength="900"></textarea></label><label>Размер / үйлчилгээний тайлбар<textarea id="vantaServicePolicy" rows="4" maxlength="900"></textarea></label><label>Төлбөрийн тайлбар<textarea id="vantaPaymentPolicy" rows="4" maxlength="900"></textarea></label></div></div><div class="vantaDesignEditorGrid"><label>Сайтын өнгөний загвар<select id="vantaDesignTheme"><option value="luxury">Luxury Ivory / Champagne</option><option value="dark">Dark Luxury</option><option value="clean">Clean White</option></select></label><label>Онцлох өнгө<input type="color" id="vantaDesignAccent" value="#b8a58c"></label><label>Үндсэн товчны өнгө<input type="color" id="vantaDesignButton" value="#211f1c"></label><label>Нүүр хэсгийн том гарчиг<input id="vantaDesignHeroTitle" maxlength="70" placeholder="WEAR YOUR VIBE."></label><label>Нүүр хэсгийн тайлбар<textarea id="vantaDesignHeroDescription" rows="3" maxlength="280"></textarea></label><label>Нүүр зураг (HTTPS URL)<input id="vantaDesignHeroImage" type="url" placeholder="https://..."></label></div><div class="vantaDesignAdvanced"><h4>🎨 Дэлгэрэнгүй өнгө, харагдац</h4><p>Сайтын үндсэн өнгө, барааны карт, утасны цэс болон хэмжээг өөрчилнө.</p><div class="vantaDesignEditorGrid"><label>Сайтын дэвсгэр<input type="color" id="vantaDesignBackground" value="#ffffff"></label><label>Үндсэн бичвэр<input type="color" id="vantaDesignText" value="#211f1c"></label><label>Барааны картын дэвсгэр<input type="color" id="vantaDesignCard" value="#ffffff"></label><label>Зургийн арын дэвсгэр<input type="color" id="vantaDesignImageBg" value="#fcfcfc"></label><label>Утасны дээд цэс<input type="color" id="vantaDesignHeaderBg" value="#ffffff"></label><label>Утасны доод цэс<input type="color" id="vantaDesignBottomBg" value="#ffffff"></label><label>Хүрээ, шугам<input type="color" id="vantaDesignBorder" value="#e8e8e8"></label><label>Картын булан<select id="vantaDesignRadius"><option value="soft">Зөөлөн</option><option value="square">Шулуун</option><option value="round">Дугуй</option></select></label><label>Барааны нэрийн хэмжээ<select id="vantaDesignFontSize"><option value="normal">Энгийн</option><option value="small">Жижиг</option><option value="large">Том</option></select></label><label>Утасны барааны зураг<select id="vantaDesignImageFit"><option value="contain">Бүтэн харагдах</option><option value="cover">Дүүргэж харагдах</option></select></label></div><div class="vantaDesignChecks"><label><input type="checkbox" id="vantaDesignMobileHero"> Утасны нүүрний том зураг харуулах</label><label><input type="checkbox" id="vantaDesignShowFilters" checked> Барааны ангиллын товчнууд харуулах</label></div><div class="vantaDesignMiniPreview" id="vantaDesignMiniPreview"><div class="vantaMiniHead">☰ <b>VANTA SHOP</b> ⌕</div><div class="vantaMiniCards"><div><div class="vantaMiniPhoto"></div><strong>VANTA / LOOK 01</strong><small>79,000₮</small></div><div><div class="vantaMiniPhoto"></div><strong>VANTA / LOOK 02</strong><small>89,000₮</small></div></div><div class="vantaMiniBottom">⌂ Нүүр　 ▣ Бараа　 ▤ Сагс　 ☷ Захиалга</div></div></div><div class="vantaBuilderGroup"><h4>🧩 Хэсгүүдийн байрлал — чирж зөөх</h4><p>Нүүр хэсэг, захиалгын алхам, барааны хэсгийг чирж дарааллыг өөрчил. Утас дээр ↑ ↓ товчоор зөөнө.</p><div id="vantaBuilderList" class="vantaBuilderList"></div><h4>✨ Өөрийн баннер нэмэх</h4><label>Баннерын гарчиг<input id="vantaBuilderBannerTitle" maxlength="80" placeholder="NEW COLLECTION"></label><label>Баннерын тайлбар<textarea id="vantaBuilderBannerText" maxlength="240" rows="2" placeholder="Шинэ загварууд ирлээ"></textarea></label><label>Баннерын зураг (HTTPS URL)<input id="vantaBuilderBannerImage" type="url" placeholder="https://..."></label><label class="vantaBuilderCheck"><input id="vantaBuilderBannerShow" type="checkbox"> Баннерыг сайт дээр харуулах</label><small>Баннерыг барааны хэсгийн өмнө харуулна. Зөвхөн бичвэр/зураг, захиалгын системд нөлөөлөхгүй.</small></div><div class="vantaDesignChecks"><label><input type="checkbox" id="vantaDesignTrust" checked> Итгэлцлийн мэдээллийн мөр</label><label><input type="checkbox" id="vantaDesignSteps" checked> Захиалгын 3 алхам</label><label><input type="checkbox" id="vantaDesignStory" checked> Брэндийн танилцуулга</label></div><div class="vantaDesignPreview" id="vantaDesignPreview"><span>VANTA / LIVE PREVIEW</span><h3 id="vantaDesignPreviewTitle">WEAR YOUR VIBE.</h3><p id="vantaDesignPreviewText"></p><button type="button" disabled>КОЛЛЕКЦ ҮЗЭХ ↗</button></div><small>Энэ бол өнгө, бичвэрийн урьдчилсан харагдац. Өөрчлөлтүүдийг доорх “Өөрчлөлт хадгалах” товчоор хадгална.</small></div><div class="novaSettingsGroup" id="vantaCategoryManager"><h3>05 · Барааны ангилал удирдах</h3><p>Сайт дээрх ангиллын товчнуудыг нэмэх, нэрийг солих, дарааллыг өөрчлөх, хасах боломжтой. “Бүгд” товч автоматаар үлдэнэ. Ангиллыг хасахад бараа устахгүй.</p><div id="vantaCategoryRows" class="vantaCategoryRows"></div><div class="vantaCategoryAdd"><input id="vantaCategoryNew" maxlength="45" placeholder="Шинэ ангиллын нэр" aria-label="Шинэ ангиллын нэр"><button type="button" id="vantaCategoryAddBtn">+ Ангилал нэмэх</button></div><small id="vantaCategoryStatus" role="status">Өөрчлөлтөө хадгалахын тулд доорх “Өөрчлөлт хадгалах” товчийг дарна.</small></div><div class="novaSettingsActions"><button id="novaSettingsSave" type="submit">✓ Өөрчлөлт хадгалах</button><button id="novaSettingsReset" type="button">↺ Хадгалсан утгыг сэргээх</button><span id="novaSettingsStatus" role="status"></span></div></form><div class="novaSettingsGroup novaSettingsLinks"><h3>06 · Бусад удирдлага</h3><p><a href="admin-guide.html" target="_blank" rel="noopener">📘 Монгол гарын авлага нээх ↗</a></p><p>Бусад тохиргоо тус тусын удирдлагын хэсэгт байрлана.</p><button type="button" data-settings-go="products">Бараа, үнэ, үлдэгдэл →</button><button type="button" data-settings-go="orders">Захиалга, төлбөр →</button><button type="button" data-settings-go="vip">👑 VIP CLUB →</button><button type="button" data-settings-go="chat">Чат FAQ →</button></div></div><div id="chatTab" hidden><h2>💬 VANTA автомат чат — Асуулт, хариулт</h2><p class="muted">Түлхүүр үг таарвал хэрэглэгчид таны бичсэн хариулт харагдана. Олон түлхүүр үгийг таслалаар тусгаарлаарай.</p><div class="vantaFaqPresets"><h3>Бэлэн чатын хариултуудыг засах</h3><p class="muted">Доорх сэдвээс сонгоод хариултаа өөрчилж хадгал. Өмнө хадгалсан бол тухайн асуултыг нээж засна.</p><div id="vantaFaqPresetButtons"></div></div><form id="novaFaqForm" class="wide"><input id="novaFaqId" type="hidden"><label>Асуултын гарчиг<input id="novaFaqQuestion" required maxlength="160" placeholder="Жишээ: Хүргэлт хэд хоног вэ?"></label><label>Түлхүүр үгс<input id="novaFaqKeywords" placeholder="хүргэлт, хэд хоног, ирэх"></label><label>Автомат хариулт<textarea id="novaFaqAnswer" required maxlength="1500" rows="4" placeholder="Хэрэглэгчид харагдах хариулт"></textarea></label><label><input type="checkbox" id="novaFaqActive" checked> Идэвхтэй</label><button type="submit">Асуулт хадгалах</button><button type="button" id="novaFaqReset">Шинэ асуулт</button></form><div id="novaFaqList"></div></div><div id="dashboardTab" hidden><div class="novaProHead"><div><span>ADMIN / ANALYTICS</span><h2>VANTA ADMIN PRO</h2><p class="muted">Зөвхөн баталгаажсан төлбөрийг орлогод тооцно.</p></div><button type="button" id="novaRefreshStats">↻ Шинэчлэх</button></div><div id="stats"></div><div class="novaSettingsGroup"><h3>Тайлан татах</h3><button type="button" id="vantaExportOrders">Захиалга CSV</button> <button type="button" id="vantaExportProducts">Бараа CSV</button> <button type="button" id="vantaExportOps">Тохиргоо + каталог JSON</button><p class="muted">CSV нь Excel дээр нээгдэнэ. JSON backup нь бараа, тохиргоо, купон, FAQ, VIP дүрмийг хадгална; хэрэглэгчийн хувийн мэдээлэл оруулахгүй.</p><div id="vantaSystemHealth" class="novaProLine"><span>System health</span><b>Шалгаж байна…</b></div><p class="muted"><a href="https://supabase.com/dashboard/project/gruqmpkyvwpleonnqifn" target="_blank" rel="noopener">Supabase usage ↗</a> · <a href="https://dashboard.render.com/" target="_blank" rel="noopener">Render dashboard ↗</a></p></div><div class="novaProColumns"><section class="novaProCard"><h3>Сүүлийн 7 өдрийн борлуулалт</h3><div id="novaRevenueChart"></div></section><section class="novaProCard"><h3>Захиалгын явц</h3><p class="muted">Энд зөвхөн тоо харагдана. Төлөв өөрчлөх бол доорх товчийг дарна.</p><button type="button" id="novaGoOrders" style="padding:12px 16px;background:#1b5139;color:#fff;border:0;border-radius:10px;font-weight:800;cursor:pointer;margin:8px 0">📦 Захиалгын төлөв өөрчлөх →</button><div id="novaStatusBreakdown"></div></section><section class="novaProCard"><h3>Үлдэгдэл багатай бараа</h3><div id="novaLowStock"></div></section><section class="novaProCard"><h3>Хамгийн их зарагдсан</h3><div id="salesReport"></div></section></div></div></section><script type="module">
 import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.10/+esm';
