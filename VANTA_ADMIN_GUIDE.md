@@ -25,7 +25,7 @@ Flash Sale banner-ийг асааж гарчиг, код, дуусах цаг ө
 **Тохиргоо backup** нь site builder/settings JSON татна. **Тохиргоо + каталог JSON** нь бараа, settings, promos, FAQ, VIP rules-ийг татна. Захиалгын тайланг CSV-аар тусад нь татна. Backup файлаа аюулгүй газар хадгал.
 
 ## 9. Free plan хяналт
-Admin dashboard дахь System Health нь storefront client Supabase-тэй холбогдож байгааг шалгана. Supabase/Netlify-ийн яг quota, bandwidth, build minute, storage хэмжээг тухайн үйлчилгээний dashboard-аас шалгана.
+Admin dashboard дахь System Health нь storefront client Supabase-тэй холбогдож байгааг шалгана. Supabase/Render-ийн яг quota, bandwidth, build minute, storage хэмжээг тухайн үйлчилгээний dashboard-аас шалгана.
 
 ## 10. Аюулгүй ажиллагаа
 Publishable key browser дээр харагдах нь хэвийн; хамгаалалтыг RLS + grants хийнэ. Service-role/secret key-г HTML/JS-д хэзээ ч хийхгүй. Admin email OTP account-оо бусдад өгөхгүй.
