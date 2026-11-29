@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://vantamn.netlify.app/sitemap.xml
+Sitemap: https://vanta-4l05.onrender.com/sitemap.xml
