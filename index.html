@@ -1807,6 +1807,7 @@ function vantaApplySectionBuilder(raw){
  const shop=document.getElementById('shop');if(shop)shop.before(banner);
 }
 function vantaApplyAdminDesign(raw){
+ window.vantaPendingWinterSettings=raw;
  if(window.vantaSetWinterMode)window.vantaSetWinterMode(raw);
  if(!raw||typeof raw!=='object')return;
  const theme=['luxury','dark','clean'].includes(raw.theme)?raw.theme:'luxury';
@@ -1901,7 +1902,7 @@ let novaChatContact='';let novaCustomFaq=[];async function novaLoadFaq(){let {da
 const novaChatPanel=$('novaChatPanel'),novaChatMessages=$('novaChatMessages');
 function novaChatBubble(message,from='bot'){let p=document.createElement('p');p.className='novaChatBubble '+(from==='user'?'novaChatUser':'novaChatBot');p.textContent=message;if(from==='bot'&&message.startsWith('☎️ Дэлгүүртэй холбогдох утас:')&&novaChatContact){let link=document.createElement('a');link.href='tel:'+novaChatContact;link.textContent='📞 '+novaChatContact+' — Залгах';link.className='novaChatCall';p.append(document.createElement('br'),link)}novaChatMessages.append(p);novaChatMessages.scrollTop=novaChatMessages.scrollHeight}
 const novaSeenReplies=new Set();async function novaCheckChatReplies(){let tokens=[];try{tokens=JSON.parse(localStorage.getItem('novaChatThreads')||'[]')}catch(e){}for(let token of tokens.slice(-15)){if(!/^[0-9a-f-]{36}$/i.test(token))continue;let {data,error}=await db.rpc('nova_read_customer_reply',{p_token:token});if(error||!data?.[0]?.reply)continue;let row=data[0],key=token+':'+row.replied_at;if(novaSeenReplies.has(key))continue;novaSeenReplies.add(key);novaChatBubble('👤 VANTA админы хариу: '+row.reply);$('novaHelpLink').textContent='💬 Шинэ хариу ирсэн!'}}
-setInterval(()=>{if(!document.hidden)novaCheckChatReplies()},12000);
+setInterval(()=>{if(!document.hidden&&!novaChatPanel.hidden)novaCheckChatReplies()},30000);
 function novaChatHumanContact(){let wrap=document.createElement('div');wrap.className='novaChatHuman';let title=document.createElement('strong');title.textContent='👤 Админтай холбогдох';let note=document.createElement('p');note.textContent='Автомат чат хариулж чадахгүй байна уу? Дэлгүүрийн админтай шууд утсаар холбогдоорой.';wrap.append(title,note);let form=document.createElement('form');form.className='novaHumanForm';form.innerHTML='<input name="name" placeholder="Таны нэр" maxlength="100" minlength="2" required><input name="contact" placeholder="Холбоо барих утас" maxlength="100" minlength="5" required><textarea name="message" placeholder="Асуух зүйлээ бичээрэй" minlength="3" maxlength="2000" required></textarea><button type="submit">АДМИНД ИЛГЭЭХ →</button><small aria-live="polite"></small>';form.onsubmit=async e=>{e.preventDefault();let f=new FormData(form),button=form.querySelector('button'),status=form.querySelector('small');button.disabled=true;let {data,error}=await db.rpc('nova_submit_customer_message',{p_name:String(f.get('name')).trim(),p_contact:String(f.get('contact')).trim(),p_message:String(f.get('message')).trim()});button.disabled=false;status.textContent=error?'Илгээж чадсангүй: '+error.message:'✓ Илгээгдлээ. Админы хариу энэ чатанд гарна.';if(!error){try{let tokens=JSON.parse(localStorage.getItem('novaChatThreads')||'[]');tokens.push(data);localStorage.setItem('novaChatThreads',JSON.stringify(tokens.slice(-30)))}catch(e){}form.reset();novaCheckChatReplies()}};wrap.append(form);if(novaChatContact){let call=document.createElement('a');call.className='novaChatCall';call.href='tel:'+novaChatContact;call.textContent='📞 '+novaChatContact+' — Залгах';wrap.append(call)}else{let notice=document.createElement('small');notice.textContent='Админы утас одоогоор тохируулагдаагүй байна.';wrap.append(notice)}novaChatMessages.append(wrap);novaChatMessages.scrollTop=novaChatMessages.scrollHeight}
 function novaChatRespond(q){let reply=novaChatReply(q);novaChatBubble(reply);if(reply.startsWith('Таны асуултыг яг ойлгосонгүй')||reply.startsWith('☎️ Холбоо барих дугаар одоогоор'))novaChatHumanContact()}
 function novaChatReply(question){let q=question.toLocaleLowerCase();let match=novaCustomFaq.find(f=>String(f.keywords||'').split(',').map(k=>k.trim().toLocaleLowerCase()).filter(k=>k.length>=2).some(k=>q.includes(k))||q.includes(String(f.question||'').toLocaleLowerCase()));if(match)return match.answer;if(/(холбогд|холбогдох|холбоо|холдох|холбогмоор|залгах|залга|утас|дугаар|хүнтэй|оператор|админ|лавлах|contact|instagram)/.test(q))return novaChatContact?'☎️ Дэлгүүртэй холбогдох утас: '+novaChatContact:'☎️ Холбоо барих дугаар одоогоор тохируулагдаагүй байна. Дэлгүүрийн холбоо барих хэсгээс мэдээлэл аваарай.';if(/(сайн|hello|hi|hey|байна уу|сайнуу)/.test(q))return 'Сайн байна уу! VANTA SHOP-д тавтай морил. Размер, хүргэлт, төлбөр, захиалгын талаар асуугаарай. 😊';if(/(размер|хэмжээ|size|өндөр|жин|таарах)/.test(q))return '📏 Барааны зураг дээр дарж “Размерын заавар”-ыг нээгээд өндөр, жингээ оруулж баримжаа аваарай. Яг таарах хэмжээ нь загвар, эсгүүрээс хамаарна.';if(/(захиалга|захиалгын|хаана|төлөв|tracking|ирсэн|явц)/.test(q))return '📦 Захиалгын төлөвөө шалгахын тулд сагсаа нээгээд “Захиалгын төлөв шалгах” хэсэгт захиалгын дугаар, утсаа оруулна уу. Чат руу утас, захиалгын дугаараа бичих шаардлагагүй.';if(/(хүргэлт|хүргэх|ирэх|хэд хоног|хэзээ|delivery|тээвэр)/.test(q))return '🚚 VANTA SHOP-д бэлэн болон урьдчилсан захиалгын бараа бий. Хугацаа бараа бүрээс шалтгаална. Барааны дэлгэрэнгүй дэх “БЭЛЭН” эсвэл “ЗАХИАЛГААР” тэмдэглэгээг хараарай.';if(/(төлбөр|данс|шилжүүл|мөнгө|qpay|pay|банк)/.test(q))return '💳 Захиалгаа илгээсний дараа төлбөрийн мэдээлэл болон гүйлгээний утга гарна. Төлбөр баталгаажсан эсэхийг захиалгын төлөв шалгах хэсгээс үзэж болно.';if(/(үнэ|хямдрал|купон|promo|sale|код)/.test(q))return '🏷️ Үнэ болон хямдрал барааны карт дээр харагдана. Хямдралын код байгаа бол захиалга хийхдээ оруулж болно.';if(/(буцаалт|солих|буцаах|refund)/.test(q))return '↩️ VANTA SHOP-ийн буцаалтын нөхцөлийг нүүр хуудасны “Захиалга ба үйлчилгээ” хэсгээс уншаарай. Хуулиар олгогдсон хэрэглэгчийн эрх хэвээр үйлчилнэ.';if(/(утас|холбоо|хүнтэй|оператор|админ|лавлах|contact|instagram)/.test(q))return novaChatContact?'☎️ Дэлгүүртэй холбогдох утас: '+novaChatContact+'. Утасны дугаар дээрээ залгаж лавлаарай.':'💬 Дэлгүүртэй холбогдох мэдээллийг нүүр хуудасны “Захиалга ба үйлчилгээ” хэсгээс хараарай.';if(/(бэлэн|үлдэгдэл|stock|байгаа|өнгө|color)/.test(q))return '🛍️ Барааны карт дээр дарж бэлэн эсэх, размер, өнгө болон үлдэгдлийг шалгаарай. “ЗАХИАЛГААР” гэвэл урьдчилсан захиалга гэсэн үг.';return 'Таны асуултыг яг ойлгосонгүй. 😊 Доорх бэлэн асуултуудаас сонгох эсвэл “Размер”, “Хүргэлт”, “Захиалга”, “Төлбөр”, “Холбогдох” гэж бичээрэй.'}
@@ -1972,7 +1973,7 @@ init();novaCheckChatReplies();
 (function(){
  const canvas=document.getElementById('vantaWinterSnow'),ctx=canvas&&canvas.getContext('2d',{alpha:true});
  if(!ctx)return;
- let enabled=true,intensity='medium',flakes=[],width=0,height=0,raf=0,last=0,active=false;
+ let enabled=true,intensity='medium',speed=1,flakes=[],width=0,height=0,raf=0,last=0,active=false;
  const random=(a,b)=>a+Math.random()*(b-a);
  // Pre-render a soft particle once; avoid per-particle blur work each frame.
  const sprite=document.createElement('canvas');sprite.width=sprite.height=32;
@@ -2007,7 +2008,7 @@ init();novaCheckChatReplies();
   ctx.clearRect(0,0,width,height);
   const wind=9+Math.sin(t*.00013)*11+Math.sin(t*.00037)*4;
   for(const f of flakes){
-   f.y+=f.speed*dt;
+   f.y+=f.speed*dt*speed;
    f.x+=(wind*(.35+f.depth)+f.drift+Math.sin(t*.0007+f.phase)*4)*dt;
    if(f.y>height+10){f.y=-10;f.x=random(0,width)}
    if(f.x>width+10)f.x=-10;if(f.x< -10)f.x=width+10;
@@ -2017,7 +2018,7 @@ init();novaCheckChatReplies();
   ctx.globalAlpha=1;
  }
  function sync(){
-  const should=enabled&&!document.hidden;canvas.hidden=!should;
+  const should=enabled&&!document.hidden&&!matchMedia('(prefers-reduced-motion: reduce)').matches;canvas.hidden=!should;
   if(!should){active=false;cancelAnimationFrame(raf);raf=0;ctx.clearRect(0,0,width,height);return}
   if(!active){active=true;resize();last=0;raf=requestAnimationFrame(frame)}
  }
@@ -2026,10 +2027,12 @@ init();novaCheckChatReplies();
   enabled=settings.winterEnabled!==false;
   document.body.classList.toggle('vanta-winter-dark',enabled);
   intensity=['light','medium','heavy'].includes(settings.winterIntensity)?settings.winterIntensity:'medium';
+  speed={slow:.65,medium:1,fast:1.5}[settings.winterSpeed]||1;
   if(active)resize();sync();
  };
  window.addEventListener('resize',()=>{if(active)resize();else sync()},{passive:true});
  document.addEventListener('visibilitychange',sync);
- window.vantaSetWinterMode({winterEnabled:true,winterIntensity:'medium'});
+ matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',sync);
+ window.vantaSetWinterMode(window.vantaPendingWinterSettings||{winterEnabled:true,winterIntensity:'medium'});
 })();
 </script></body></html>
