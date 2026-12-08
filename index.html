@@ -2243,4 +2243,41 @@ if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serv
  matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',sync);
  window.vantaSetWinterMode(window.vantaPendingWinterSettings||{winterEnabled:true,winterIntensity:'medium'});
 })();
+
+/* VANTA COMMERCE SUITE — customer experience upgrades */
+(function vantaCommerceSuite(){
+  const detailAddButton=$('detailAdd');
+  if(detailAddButton&&!$('vantaDetailActions')){
+    const actions=document.createElement('div');actions.id='vantaDetailActions';actions.className='vantaDetailActions';
+    const favorite=document.createElement('button');favorite.type='button';favorite.id='vantaDetailFavorite';favorite.className='vantaDetailAction';favorite.textContent='♡ ХҮСЛИЙН ЖАГСААЛТ';
+    const share=document.createElement('button');share.type='button';share.id='vantaDetailShare';share.className='vantaDetailAction';share.textContent='↗ ХУВААЛЦАХ';
+    actions.append(favorite,share);detailAddButton.after(actions);
+    favorite.onclick=()=>{if(!selectedDetail)return;const id=String(selectedDetail.id);if(wishlist.has(id))wishlist.delete(id);else wishlist.add(id);saveWishlist();favorite.textContent=wishlist.has(id)?'♥ ХАДГАЛСАН':'♡ ХҮСЛИЙН ЖАГСААЛТ';favorite.setAttribute('aria-pressed',String(wishlist.has(id)))};
+    share.onclick=async()=>{if(!selectedDetail)return;const p=selectedDetail;const url=new URL(location.href);url.hash='product-'+p.id;try{if(navigator.share)await navigator.share({title:p.name,text:'VANTA SHOP · '+money(p.price_mnt),url:url.href});else{await navigator.clipboard.writeText(url.href);share.textContent='✓ ХОЛБООС ХУУЛАГДЛАА';setTimeout(()=>share.textContent='↗ ХУВААЛЦАХ',1800)}}catch(e){if(e?.name!=='AbortError')share.textContent='ХУВААЛЦАХ БОЛОМЖГҮЙ'}};
+    const previousShowDetail=showDetail;showDetail=function(p){previousShowDetail(p);favorite.textContent=wishlist.has(String(p.id))?'♥ ХАДГАЛСАН':'♡ ХҮСЛИЙН ЖАГСААЛТ';favorite.setAttribute('aria-pressed',String(wishlist.has(String(p.id))))};
+  }
+  const trackForm=$('trackForm');
+  if(trackForm&&!$('vantaTrackCopy')){
+    const copy=document.createElement('button');copy.type='button';copy.id='vantaTrackCopy';copy.className='vantaTrackCopy';copy.textContent='ЯВЦЫН МЭДЭЭЛЭЛ ХУУЛАХ';copy.hidden=true;
+    $('trackResult').after(copy);
+    trackForm.addEventListener('submit',()=>{copy.hidden=false;});
+    copy.onclick=async()=>{try{await navigator.clipboard.writeText($('trackResult').innerText);copy.textContent='✓ ХУУЛАГДЛАА';setTimeout(()=>copy.textContent='ЯВЦЫН МЭДЭЭЛЭЛ ХУУЛАХ',1600)}catch(_){copy.textContent='ХУУЛЖ ЧАДСАНГҮЙ'}};
+  }
+  const member=$('memberPanel');
+  if(member&&!$('vantaCustomerNotify')){
+    const notify=document.createElement('button');notify.type='button';notify.id='vantaCustomerNotify';notify.className='vantaCustomerNotify';notify.textContent='ЗАХИАЛГЫН МЭДЭГДЭЛ АСААХ';notify.setAttribute('aria-pressed','false');
+    const history=$('historyBtn');if(history)history.after(notify);else member.append(notify);
+    let channel=null;
+    const stop=()=>{if(channel){db.removeChannel(channel);channel=null}notify.setAttribute('aria-pressed','false');notify.textContent='ЗАХИАЛГЫН МЭДЭГДЭЛ АСААХ'};
+    notify.onclick=async()=>{if(!currentUser){notify.textContent='ЭХЛЭЭД НЭВТЭРНЭ ҮҮ';return}if(!('Notification'in window)){notify.textContent='ЭНЭ ХӨТӨЧ ДЭМЖИХГҮЙ';return}let permission=Notification.permission;if(permission==='default')permission=await Notification.requestPermission();if(permission!=='granted'){notify.textContent='МЭДЭГДЭЛ ЗӨВШӨӨРӨӨГҮЙ';return}if(channel){stop();return}const uid=currentUser.id;channel=db.channel('vanta-customer-orders-'+uid).on('postgres_changes',{event:'UPDATE',schema:'public',table:'shop_orders',filter:'customer_id=eq.'+uid},payload=>{const next=payload.new||{};const status={new:'Хүлээгдэж байна',confirmed:'Баталгаажсан',shipped:'Илгээгдсэн',done:'Хүргэгдсэн',cancelled:'Цуцлагдсан'}[next.status]||next.status||'Шинэчлэгдсэн';try{new Notification('VANTA · Захиалга #'+next.id,{body:'Захиалгын төлөв: '+status})}catch(_){}if(!$('authOverlay').hidden)$('authMessage').textContent='Захиалга #'+next.id+' · '+status;loadHistory()}).subscribe();notify.setAttribute('aria-pressed','true');notify.textContent='✓ ЗАХИАЛГЫН МЭДЭГДЭЛ АСААЛТТАЙ'};
+    const previousUpdateUser=updateUser;updateUser=function(user){if(!user)stop();previousUpdateUser(user)};
+  }
+  const vipCard=$('novaVipCard');
+  if(vipCard&&!$('vantaVipPerksNote')){
+    const note=document.createElement('p');note.id='vantaVipPerksNote';note.className='vantaVipPerksNote';note.textContent='Оноо нь төлбөр баталгаажсан захиалгаар нэмэгдэнэ. Түвшний хөнгөлөлт дараагийн захиалгад автоматаар тооцогдоно.';
+    vipCard.append(note);
+  }
+  const style=document.createElement('style');style.textContent='#vantaDetailActions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:9px 0 15px}.vantaDetailAction,.vantaTrackCopy,.vantaCustomerNotify{min-height:43px;padding:11px 13px;border:1px solid #d8d4cd;background:#f7f6f2;color:#292723;border-radius:8px;font-size:11px;font-weight:800;letter-spacing:.04em}.vantaDetailAction[aria-pressed=true],.vantaCustomerNotify[aria-pressed=true]{background:#e9e6df;border-color:#aaa397}.vantaTrackCopy{width:100%;margin-top:7px}.vantaVipPerksNote{font-size:11px;line-height:1.6;color:#aeb9b0!important;margin:14px 0 0!important}@media(max-width:520px){#vantaDetailActions{grid-template-columns:1fr 1fr}.vantaDetailAction{font-size:10px;padding:10px 6px}}';
+  document.head.append(style);
+})();
 </script></body></html>
