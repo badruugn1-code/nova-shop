@@ -964,4 +964,43 @@ $('vantaBackupDesign').onclick=()=>vantaDownload('vanta-settings-backup.json',JS
 $('vantaRestoreDesign').onclick=()=>$('vantaBackupFile').click();$('vantaBackupFile').onchange=async e=>{try{const f=e.target.files[0];if(!f||f.size>100000)throw Error('Файл буруу');const b=JSON.parse(await f.text());if(![1,2].includes(b.version)||!b.design||typeof b.design!=='object')throw Error('Backup формат буруу');if(b.basic&&typeof b.basic==='object'){const m={brand:'setBrand',announcement:'setAnnouncement',hero_title:'setTitle',hero_subtitle:'setSubtitle',hero_image:'setImage',contact_phone:'setPhone',contact_email:'setEmail',instagram:'setInstagram',shipping_text:'setShipping',delivery_fee_mnt:'setDeliveryFee'};for(const [k,id] of Object.entries(m))if(k in b.basic)$(id).value=b.basic[k]??''}vantaLoadedDesign={...b.design};vantaDesignLoad(b.design);vantaBuilderLoad(b.design);$('setBankName').value=b.design.bankName||'ХААН БАНК';$('setBankHolder').value=b.design.bankHolder||'';$('setBankIban').value=b.design.bankIban||'';$('setPaymentPhone').value=b.design.paymentPhone||$('setPhone').value;$('novaSettingsStatus').textContent='Backup ачааллаа. Хадгалах товч дарна уу.'}catch(err){msg(err.message)}finally{e.target.value=''}};
 $('vantaDefaultDesign').onclick=()=>{if(confirm('Дизайны үндсэн утгуудыг сэргээх үү?')){vantaDesignLoad({});vantaBuilderLoad({});$('novaSettingsStatus').textContent='Үндсэн дизайн ачааллаа. Хадгалах товч дарна уу.'}};
 init().catch(e=>{document.body.classList.remove('novaAdminReady');$('login').style.display='block';$('panel').style.display='none';msg('Нэвтрэх хэсгийг ачаалахад алдаа гарлаа: '+e.message)});
+
+/* VANTA COMMERCE SUITE — admin analytics, VIP insights and live alerts */
+(function vantaAdminCommerceSuite(){
+  const originalLoadStats=loadStats;
+  loadStats=async function(){
+    await originalLoadStats();
+    try{
+      const {data,error}=await db.from('shop_orders').select('id,status,payment_status,total_mnt,items').order('created_at',{ascending:false}).limit(1000);
+      if(error)throw error;
+      const orders=data||[],paid=orders.filter(o=>o.payment_status==='paid'),completed=orders.filter(o=>o.status==='done'),cancelled=orders.filter(o=>o.status==='cancelled');
+      const avg=paid.length?Math.round(paid.reduce((n,o)=>n+Number(o.total_mnt||0),0)/paid.length):0;
+      const units=paid.reduce((n,o)=>n+(o.items||[]).reduce((m,i)=>m+Number(i.qty||0),0),0);
+      const rate=orders.length?Math.round(paid.length/orders.length*100):0;
+      const cancelRate=orders.length?Math.round(cancelled.length/orders.length*100):0;
+      const extras=[['Дундаж захиалгын дүн',avg.toLocaleString('mn-MN')+'₮'],['Төлбөр баталгаажсан хувь',rate+'%'],['Хүргэгдсэн захиалга',completed.length],['Төлөгдсөн барааны тоо',units],['Цуцлагдсан хувь',cancelRate+'%']];
+      const stats=$('stats');for(const [label,value] of extras){const card=document.createElement('div');card.className='stat vantaAdvancedStat';const number=document.createElement('b');number.textContent=value;const caption=document.createElement('p');caption.textContent=label;card.append(number,caption);stats.append(card)}
+    }catch(e){msg('Нэмэлт статистик ачаалсангүй: '+e.message)}
+  };
+  const originalVipLoad=novaLoadVipAdmin;
+  novaLoadVipAdmin=async function(){
+    await originalVipLoad();
+    try{
+      const [{data:members,error:mError},{data:settings,error:sError}]=await Promise.all([db.from('shop_vip_members').select('points').limit(1000),db.from('shop_vip_settings').select('silver_points,gold_points').eq('id',1).single()]);
+      if(mError||sError)throw mError||sError;
+      const points=(members||[]).map(x=>Number(x.points||0)),silver=Number(settings.silver_points||500),gold=Number(settings.gold_points||1500);
+      const counts=[points.filter(x=>x>=gold).length,points.filter(x=>x>=silver&&x<gold).length,points.filter(x=>x<silver).length];
+      let box=$('vantaVipInsights');if(!box){box=document.createElement('div');box.id='vantaVipInsights';box.className='novaVipAdminBox';$('novaVipMemberList').before(box)}
+      box.replaceChildren();const heading=document.createElement('h3');heading.textContent='VIP CLUB · ГИШҮҮДИЙН ТОЙМ';const summary=document.createElement('p');summary.textContent='Нийт '+points.length+' гишүүн · '+points.reduce((a,b)=>a+b,0).toLocaleString('mn-MN')+' хуримтлагдсан оноо';const tiers=document.createElement('p');tiers.textContent='🥇 Gold: '+counts[0]+' · 🥈 Silver: '+counts[1]+' · 🥉 Bronze: '+counts[2];box.append(heading,summary,tiers);
+    }catch(e){msg('VIP тойм ачаалсангүй: '+e.message)}
+  };
+  let orderChannel=null,notificationsAllowed=false;
+  const actions=document.querySelector('.vantaAdminShellActions');
+  if(actions&&!$('vantaAdminNotifyToggle')){
+    const button=document.createElement('button');button.type='button';button.id='vantaAdminNotifyToggle';button.textContent='МЭДЭГДЭЛ АСААХ';button.style.cssText='height:38px;padding:0 13px;border:1px solid #dfdfd8;border-radius:999px;background:#fff;color:#343733;font-size:11px;font-weight:800';
+    actions.prepend(button);
+    button.onclick=async()=>{if(!('Notification'in window)){msg('Энэ хөтөч мэдэгдэл дэмжихгүй байна.');return}let permission=Notification.permission;if(permission==='default')permission=await Notification.requestPermission();if(permission!=='granted'){msg('Мэдэгдэл харуулах зөвшөөрөл өгөөгүй байна.');return}notificationsAllowed=true;button.textContent='✓ МЭДЭГДЭЛ АСААЛТТАЙ';button.style.background='#efefea';if(orderChannel)return;orderChannel=db.channel('vanta-admin-live-orders').on('postgres_changes',{event:'INSERT',schema:'public',table:'shop_orders'},payload=>{const o=payload.new||{};msg('Шинэ захиалга #'+o.id+' · '+Number(o.total_mnt||0).toLocaleString('mn-MN')+'₮');if(notificationsAllowed)try{new Notification('VANTA · Шинэ захиалга #'+o.id,{body:Number(o.total_mnt||0).toLocaleString('mn-MN')+'₮ · Админ самбараас шалгана уу.'})}catch(_){};if($('ordersTab')&&!$('ordersTab').hidden)loadOrders?.()}).on('postgres_changes',{event:'UPDATE',schema:'public',table:'shop_orders'},payload=>{const o=payload.new||{};msg('Захиалга #'+o.id+' шинэчлэгдлээ.');if(notificationsAllowed)try{new Notification('VANTA · Захиалга шинэчлэгдлээ',{body:'#'+o.id+' · '+(o.status||'Төлөв шинэчлэгдсэн')})}catch(_){}}).subscribe(status=>{if(status==='CHANNEL_ERROR'||status==='TIMED_OUT')msg('Live мэдэгдлийн холболт тасарлаа.');});};
+  }
+  const style=document.createElement('style');style.textContent='.vantaAdvancedStat{border-color:#d9d6ce!important}.vantaAdvancedStat b{font-size:21px!important}#vantaVipInsights{margin-bottom:12px!important;background:#f7f7f3!important}#vantaAdminNotifyToggle:hover{background:#efefea!important}@media(max-width:720px){#vantaAdminNotifyToggle{display:none!important}}';document.head.append(style);
+})();
 </script></body></html>
